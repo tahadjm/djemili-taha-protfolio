@@ -1,0 +1,8 @@
+.env
+/node_modules
+.lovable
+AGENTS.md
+bin/
+
+*.log
+*.tmp
