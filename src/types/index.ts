@@ -8,6 +8,34 @@ export type ProjectSlug =
   | "capfun"
   | "forest-adventure";
 
+/** Every technology referenced by a project or the tech-stack section. Add a member here + a matching entry in `techStackMeta` (src/data/tech-meta.ts) to extend. */
+export enum TechStack {
+  TypeScript = "typescript",
+  JavaScript = "javascript",
+  Python = "python",
+  React = "react",
+  ReactNative = "react-native",
+  NextJS = "nextjs",
+  Vite = "vite",
+  Vue = "vue",
+  TailwindCSS = "tailwindcss",
+  TanStackQuery = "tanstack-query",
+  NestJS = "nestjs",
+  Express = "express",
+  TRPC = "trpc",
+  Swagger = "swagger",
+  PostgreSQL = "postgresql",
+  MongoDB = "mongodb",
+  Redis = "redis",
+  Prisma = "prisma",
+  DrizzleORM = "drizzle-orm",
+  Expo = "expo",
+  Docker = "docker",
+  GitHubActions = "github-actions",
+  BetterAuth = "better-auth",
+  DjangoREST = "django-rest",
+}
+
 export interface Project {
   slug: ProjectSlug;
   number: string;
@@ -16,16 +44,23 @@ export interface Project {
   description: string;
   role: string;
   year: string;
-  tech: string[];
+  tech: TechStack[];
   featured?: boolean;
   overview: string;
   problem: string;
   solution: string;
   responsibilities: string[];
-  gallery: number;
+  images: [ProjectImage, ...ProjectImage[]];
   engineering: { title: string; body: string }[];
   architecture: string;
   results: { label: string; value: string }[];
+}
+
+export interface ProjectImage {
+  src: string;
+  url: string;
+  alt: string;
+  order: number;
 }
 
 export interface Service {
@@ -53,5 +88,6 @@ export interface Social {
 
 export interface TechGroup {
   category: string;
-  items: string[];
+  description: string;
+  items: TechStack[];
 }

@@ -21,6 +21,18 @@ npm i
 npm run dev
 ```
 
+## Environment variables
+
+To enable contact lead delivery with Resend, add these to your `.env`:
+
+```sh
+RESEND_API_KEY=your_resend_api_key
+# Optional (default: djemili.contact@gmail.com)
+RESEND_TO_EMAIL=your_inbox@example.com
+# Optional (default: Portfolio Lead <onboarding@resend.dev>)
+RESEND_FROM_EMAIL=Portfolio Lead <onboarding@resend.dev>
+```
+
 ## Built with
 
 - TanStack Start

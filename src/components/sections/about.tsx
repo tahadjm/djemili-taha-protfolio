@@ -1,5 +1,6 @@
 import { SectionHeader } from "@/components/shared/section-header";
 import { Reveal } from "@/components/shared/motion-primitives";
+import { MaxWidthWrapper } from "@/components/shared/max-width-wrapper";
 
 const facts = [
   { k: "Based in", v: "Annaba, Algeria" },
@@ -10,19 +11,30 @@ const facts = [
 
 export function About() {
   return (
-    <section id="about" className="bg-white py-32 sm:py-40">
-      <div className="mx-auto max-w-[1400px] px-6 sm:px-10">
+    <section id="about" className="bg-white py-24 sm:py-32">
+      <MaxWidthWrapper>
         <div className="grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <SectionHeader eyebrow="About / 05" title={<>Engineer.<br />Operator.<br />Craftsman.</>} />
+            <SectionHeader
+              eyebrow="About / 05"
+              title={
+                <>
+                  Engineer.
+                  <br />
+                  Operator.
+                  <br />
+                  Craftsman.
+                </>
+              }
+            />
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
             <Reveal>
               <p className="text-xl leading-relaxed text-ink sm:text-2xl">
                 I&apos;m Djemili Taha Abdelwadoud — a full-stack software engineer building web,
-                mobile, and backend applications with JavaScript and TypeScript. I work across
-                APIs, databases, UI, testing, deployment, and production support, with a strong
-                focus on maintainability, reliability, and user experience.
+                mobile, and backend applications with JavaScript and TypeScript. I work across APIs,
+                databases, UI, testing, deployment, and production support, with a strong focus on
+                maintainability, reliability, and user experience.
               </p>
             </Reveal>
             <Reveal delay={0.1}>
@@ -35,14 +47,16 @@ export function About() {
             <dl className="mt-12 grid grid-cols-2 gap-8 border-t border-black/10 pt-8">
               {facts.map((f) => (
                 <div key={f.k}>
-                  <dt className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">{f.k}</dt>
+                  <dt className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+                    {f.k}
+                  </dt>
                   <dd className="mt-2 font-display text-2xl text-ink">{f.v}</dd>
                 </div>
               ))}
             </dl>
           </div>
         </div>
-      </div>
+      </MaxWidthWrapper>
     </section>
   );
 }

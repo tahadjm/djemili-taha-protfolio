@@ -1,10 +1,42 @@
-import type { TechGroup } from "@/types";
+import { TechStack, type TechGroup } from "@/types";
 
 export const techStack: TechGroup[] = [
-  { category: "Languages", items: ["JavaScript", "TypeScript", "Python"] },
-  { category: "Frontend", items: ["React", "Next.js", "Vite", "Vue.js", "Tailwind CSS", "shadcn/ui", "TanStack Query"] },
-  { category: "Backend", items: ["NestJS", "Express.js", "REST APIs", "Swagger", "JWT", "RBAC", "tRPC"] },
-  { category: "Data", items: ["PostgreSQL", "MySQL", "MongoDB", "SQLite", "Redis", "Prisma", "Drizzle ORM"] },
-  { category: "Mobile", items: ["React Native", "Expo", "EAS", "iOS deployment", "Android deployment"] },
-  { category: "DevOps & Tools", items: ["AWS", "Docker", "Linux", "Nginx", "PM2", "CI/CD", "GitHub", "Jira", "E2E testing"] },
+  {
+    category: "Languages",
+    description: "Type-safe foundations for every layer of a product.",
+    items: [TechStack.TypeScript, TechStack.JavaScript, TechStack.Python],
+  },
+  {
+    category: "Frontend",
+    description: "Fast, accessible interfaces that feel considered.",
+    items: [
+      TechStack.React,
+      TechStack.NextJS,
+      TechStack.Vite,
+      TechStack.Vue,
+      TechStack.TailwindCSS,
+      TechStack.TanStackQuery,
+    ],
+  },
+  {
+    category: "Backend",
+    description: "Reliable services, clean contracts, and secure APIs.",
+    items: [TechStack.NestJS, TechStack.Express, TechStack.TRPC, TechStack.Swagger],
+  },
+  {
+    category: "Data",
+    description: "Pragmatic persistence built for the shape of the product.",
+    items: [
+      TechStack.PostgreSQL,
+      TechStack.MongoDB,
+      TechStack.Redis,
+      TechStack.Prisma,
+      TechStack.DrizzleORM,
+    ],
+  },
+  {
+    category: "Mobile & delivery",
+    description: "Native-feeling apps and dependable deployment workflows.",
+    items: [TechStack.ReactNative, TechStack.Expo, TechStack.Docker, TechStack.GitHubActions],
+  },
 ];

@@ -3,6 +3,8 @@
 .lovable
 AGENTS.md
 bin/
+.output/
+.wrangler/
 
 *.log
 *.tmp

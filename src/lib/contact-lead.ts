@@ -92,7 +92,9 @@ export const submitContactLead = createServerFn({ method: "POST" })
 
     const payload = (await response.json()) as { id?: string; error?: { message?: string } };
     if (!payload.id) {
-      throw new Error(payload.error?.message ?? "Message was accepted but no email ID was returned.");
+      throw new Error(
+        payload.error?.message ?? "Message was accepted but no email ID was returned.",
+      );
     }
 
     return { id: payload.id };

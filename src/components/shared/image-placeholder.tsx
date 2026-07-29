@@ -15,8 +15,8 @@ export function ImagePlaceholder({
     tone === "brand"
       ? "bg-brand text-brand-foreground"
       : tone === "dark"
-      ? "bg-ink text-white"
-      : "bg-secondary text-ink";
+        ? "bg-ink text-white"
+        : "bg-secondary text-ink";
   return (
     <div className={cn("relative overflow-hidden isolate", toneClasses, className)}>
       <div className="absolute inset-0 grid-bg-dark opacity-40" />
