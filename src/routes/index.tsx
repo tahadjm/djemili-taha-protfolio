@@ -32,7 +32,7 @@ export const Route = createFileRoute("/")({
 
 function HomePage() {
   return (
-    <main className="bg-white">
+    <main className="min-h-screen bg-[#0a1020]">
       <Navbar />
       <Hero />
       <Services />
