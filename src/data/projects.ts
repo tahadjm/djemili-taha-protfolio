@@ -1,65 +1,6 @@
 import { TechStack, type Project } from "@/types";
 
 export const projects: Project[] = [
-  // {
-  //   slug: "rihla",
-  //   number: "01",
-  //   title: "Rihla",
-  //   category: "Travel · Booking Platform",
-  //   description:
-  //     "A booking and operations platform for Umrah and tourism agencies — multi-organization, role-based, and built for real agency workflows.",
-  //   role: "Full-Stack Software Engineer",
-  //   year: "2026",
-  //   tech: [
-  //     TechStack.NextJS,
-  //     TechStack.TypeScript,
-  //     TechStack.PostgreSQL,
-  //     TechStack.DrizzleORM,
-  //     TechStack.BetterAuth,
-  //   ],
-  //   featured: true,
-  //   overview:
-  //     "Rihla is a booking and operations platform for Umrah and tourism agencies, unifying bookings, payments, documents, and multi-org collaboration in one system.",
-  //   problem:
-  //     "Agencies run bookings, payments, refunds, and pilgrim documents across spreadsheets and chat threads — with no shared source of truth and no role separation.",
-  //   solution:
-  //     "A multi-organization platform with role-based workflows for agents, managers, admins, and external collaborators, plus safe booking, payment, and document flows.",
-  //   responsibilities: [
-  //     "Built role-based workflows across multiple organizations",
-  //     "Hardened booking, payment, refund, and customer flows",
-  //     "Shipped multilingual UI, secure file storage, and PDF generation",
-  //     "Owned testing, production config, and performance work",
-  //   ],
-  //   images: [
-  //     {
-  //       src: "/images/placholder.svg",
-  //       url: "/images/placholder.svg",
-  //       alt: "Rihla project preview",
-  //       order: 1,
-  //     },
-  //   ],
-  //   engineering: [
-  //     {
-  //       title: "Role-based access",
-  //       body: "Fine-grained permissions across agents, managers, admins, and external collaborators in a multi-org model.",
-  //     },
-  //     {
-  //       title: "Safer business logic",
-  //       body: "Stronger validation across booking, payment, and refund flows to prevent inconsistent financial state.",
-  //     },
-  //     {
-  //       title: "Documents & PDFs",
-  //       body: "Secure file storage and PDF generation for contracts, vouchers, and traveler documents.",
-  //     },
-  //   ],
-  //   architecture:
-  //     "Next.js · TypeScript · PostgreSQL · Drizzle ORM · Better Auth · secure file storage · PDF generation.",
-  //   results: [
-  //     { label: "Org roles", value: "4+" },
-  //     { label: "Languages", value: "Multi" },
-  //     { label: "Status", value: "Live" },
-  //   ],
-  // },
   {
     slug: "cap-compare",
     number: "01",
@@ -396,44 +337,6 @@ export const projects: Project[] = [
     architecture: "Next.js · tRPC · Prisma · PostgreSQL · TypeScript.",
     results: [{ label: "Type-safety", value: "End-to-end" }],
   },
-  // {
-  //   slug: "gentina",
-  //   number: "05",
-  //   title: "Gentina",
-  //   category: "Merchant Platform · Web",
-  //   description:
-  //     "A merchant platform for orders, catalogs, promotions, wallets, and shop profiles — built on a reusable design system.",
-  //   role: "Frontend Software Engineer",
-  //   year: "2025 – 2026",
-  //   tech: [TechStack.NextJS, TechStack.React, TechStack.TypeScript, TechStack.DjangoREST],
-  //   overview:
-  //     "A merchant-facing platform where shop owners run their catalog, orders, promotions, and wallet from a single, consistent interface.",
-  //   problem:
-  //     "Merchants were juggling scattered tools with inconsistent UX and no shared component language.",
-  //   solution:
-  //     "A Next.js + TypeScript platform on a reusable design system, integrated with a Django REST backend and multilingual content.",
-  //   responsibilities: [
-  //     "Orders, catalog, promotions, wallets, and shop profile interfaces",
-  //     "Django REST integration and data fetching",
-  //     "Filtering, multilingual content, and error handling",
-  //   ],
-  //   images: [
-  //     {
-  //       src: "/images/placholder.svg",
-  //       url: "/images/placholder.svg",
-  //       alt: "Gentina project preview",
-  //       order: 1,
-  //     },
-  //   ],
-  //   engineering: [
-  //     {
-  //       title: "Design system",
-  //       body: "A reusable component library that unified merchant surfaces and kept iteration speed high.",
-  //     },
-  //   ],
-  //   architecture: "Next.js · React · TypeScript · Django REST · reusable design system.",
-  //   results: [{ label: "Surfaces", value: "Merchant · Ops" }],
-  // },
 ];
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);

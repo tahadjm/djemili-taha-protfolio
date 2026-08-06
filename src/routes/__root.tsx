@@ -80,6 +80,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "author", content: SEO_CONFIG.author },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: "/images/profile.webp" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [

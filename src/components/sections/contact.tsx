@@ -340,7 +340,7 @@ function ModeButton({
     <button
       type="button"
       onClick={onClick}
-      className={`rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] transition sm:px-5 ${active ? "bg-highlight text-ink" : "text-white hover:text-white"}`}
+      className={`min-h-11 rounded-full px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] transition ${active ? "bg-highlight text-ink" : "text-white hover:text-white"}`}
     >
       {label}
     </button>

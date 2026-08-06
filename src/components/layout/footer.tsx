@@ -58,12 +58,12 @@ export function Footer() {
             <Link
               to="/"
               className="inline-flex items-center gap-2 text-white"
-              aria-label="Back to homepage"
+              aria-label="Taha Djemili home"
             >
-              <span className="grid h-8 w-8 place-items-center bg-highlight font-display text-lg text-ink">
-                A
+              <span className="grid h-8 w-8 place-items-center bg-highlight font-display text-lg font-bold text-ink">
+                TD
               </span>
-              <span className="font-display text-xl tracking-wide">AURELIUS.DEV</span>
+              <span className="font-display text-xl tracking-wide">TAHA DJEMILI</span>
             </Link>
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/65">
               Independent full-stack engineering for web, mobile, and backend products.

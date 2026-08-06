@@ -53,9 +53,9 @@ export function TechStack() {
             Tech stack / 04
           </div>
           <h2 className="mt-6 font-display text-5xl leading-[0.9] text-white sm:text-6xl md:text-7xl">
-            Tools chosen for
+            Pragmatic tools built for
             <br />
-            shipping, not showing off.
+            production stability.
           </h2>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
             A focused toolkit for turning product ideas into fast, scalable, and maintainable

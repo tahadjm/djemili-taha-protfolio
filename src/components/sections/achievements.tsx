@@ -16,9 +16,9 @@ export function Achievements() {
               eyebrow="Achievements / 03"
               title={
                 <>
-                  Work recognized
+                  Recognized product
                   <br />
-                  beyond the screen.
+                  engineering.
                 </>
               }
             />
