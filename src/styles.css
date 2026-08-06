@@ -136,6 +136,11 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overscroll-behavior-y: none;
+    /* Painted on the canvas, so the overscroll gap matches the hero at the top
+       and the footer at the bottom instead of showing the white body background. */
+    background-image: linear-gradient(to bottom, #0a1020 50%, var(--ink) 50%);
+    background-attachment: fixed;
   }
 
   * {
@@ -143,6 +148,7 @@
   }
 
   body {
+    overscroll-behavior-y: none;
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
