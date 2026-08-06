@@ -6,7 +6,7 @@ export function SectionHeader({
   title,
   description,
   align = "left",
-  theme = "light",
+  theme = "dark",
 }: {
   eyebrow: string;
   title: ReactNode;
@@ -20,11 +20,11 @@ export function SectionHeader({
     <div className={align === "center" ? "text-center mx-auto max-w-3xl" : "max-w-3xl"}>
       <Reveal>
         <div
-          className={`flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] ${
-            isDark ? "text-white/60" : "text-muted-foreground"
+          className={`flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] ${
+            isDark ? "text-white/68" : "text-muted-foreground"
           }`}
         >
-          <span className="h-px w-8 bg-current opacity-40" />
+          <span className="h-px w-8 bg-highlight" />
           {eyebrow}
         </div>
       </Reveal>

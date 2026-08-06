@@ -66,7 +66,7 @@ export function TechStack() {
         <div className="mt-14 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {techStack.map((group, index) => (
             <Reveal key={group.category} delay={index * 0.06}>
-              <article className="group h-full border border-white/15 bg-white/[0.06] p-6 backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-highlight/80 hover:bg-white/[0.1] sm:p-7">
+              <article className="group h-full rounded-2xl border border-white/12 bg-white/[0.04] p-6 backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-highlight/80 hover:bg-white/[0.08] sm:p-7">
                 <div className="flex items-start justify-between gap-6">
                   <div>
                     <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-highlight">
@@ -76,7 +76,7 @@ export function TechStack() {
                       {group.category}
                     </h3>
                   </div>
-                  <span className="grid h-9 w-9 place-items-center border border-white/20 text-xs font-medium text-white/70">
+                  <span className="grid h-9 w-9 place-items-center rounded-lg border border-white/20 text-xs font-medium text-white/70">
                     {String(group.items.length).padStart(2, "0")}
                   </span>
                 </div>
@@ -90,7 +90,7 @@ export function TechStack() {
                   {group.items.map((tech) => (
                     <li
                       key={tech}
-                      className="flex min-w-0 items-center gap-2.5 bg-black/20 px-3 py-2.5 text-sm text-white/90"
+                      className="flex min-w-0 items-center gap-2.5 rounded-lg bg-black/20 px-3 py-2.5 text-sm text-white/90"
                     >
                       <TechIcon tech={tech} color="ffffff" className="h-5 w-5 shrink-0" />
                       <span className="truncate">{techStackMeta[tech].label}</span>

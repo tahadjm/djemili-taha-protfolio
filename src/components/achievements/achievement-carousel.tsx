@@ -73,80 +73,80 @@ export function AchievementCarousel({
           animate={{ opacity: 1, y: 0 }}
           exit={reduceMotion ? undefined : { opacity: 0, y: -10 }}
           transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-          className="overflow-hidden rounded-[1.75rem] border border-black/10 bg-white shadow-[0_22px_70px_rgba(15,23,42,0.08)]"
+          className="overflow-hidden rounded-[1.75rem] border border-white/12 bg-[#0c1325] text-white shadow-[0_22px_70px_rgba(0,0,0,0.3)]"
         >
           <div className="grid lg:grid-cols-[0.95fr_1.05fr]">
             <div className="order-2 flex flex-col p-6 sm:p-8 lg:order-1 lg:p-10">
               <div className="flex items-center justify-between gap-4">
-                <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand">
+                <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-highlight">
                   <Trophy size={15} />
                   {achievement.eyebrow}
                 </div>
 
-                <span className="font-display text-5xl leading-none text-black/[0.06] sm:text-6xl">
+                <span className="font-display text-5xl leading-none text-white/10 sm:text-6xl">
                   {achievement.place}
                 </span>
               </div>
 
-              <h3 className="mt-6 max-w-xl font-display text-5xl leading-[0.9] text-ink sm:text-6xl">
+              <h3 className="mt-6 max-w-xl font-display text-5xl leading-[0.9] text-white sm:text-6xl">
                 {achievement.title}
               </h3>
 
-              <p className="mt-5 max-w-xl text-base leading-7 text-muted-foreground">
+              <p className="mt-5 max-w-xl text-base leading-7 text-white/72">
                 {achievement.summary}
               </p>
 
-              <dl className="mt-7 grid gap-5 border-y border-black/10 py-5 sm:grid-cols-2">
+              <dl className="mt-7 grid gap-5 border-y border-white/12 py-5 sm:grid-cols-2">
                 <div>
-                  <dt className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                  <dt className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/45">
                     Project
                   </dt>
-                  <dd className="mt-1.5 text-sm font-semibold text-ink">
+                  <dd className="mt-1.5 text-sm font-semibold text-white">
                     {achievement.project}
                   </dd>
                 </div>
 
                 <div>
-                  <dt className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                  <dt className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/45">
                     Event
                   </dt>
-                  <dd className="mt-1.5 text-sm font-semibold text-ink">
+                  <dd className="mt-1.5 text-sm font-semibold text-white">
                     {achievement.organizer} · {achievement.year}
                   </dd>
                 </div>
 
                 {achievement.teammate ? (
                   <div>
-                    <dt className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                    <dt className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/45">
                       Team
                     </dt>
-                    <dd className="mt-1.5 text-sm font-semibold text-ink">
+                    <dd className="mt-1.5 text-sm font-semibold text-white">
                       Taha Djemili · {achievement.teammate}
                     </dd>
                   </div>
                 ) : null}
 
                 <div>
-                  <dt className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                  <dt className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/45">
                     Location
                   </dt>
-                  <dd className="mt-1.5 text-sm font-semibold text-ink">
+                  <dd className="mt-1.5 text-sm font-semibold text-white">
                     {achievement.location}
                   </dd>
                 </div>
               </dl>
 
               <div className="mt-6">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/45">
                   Product flow
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {achievement.highlights.map((highlight, index) => (
                     <span
                       key={highlight}
-                      className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-secondary/65 px-3 py-1.5 text-xs font-medium text-ink"
+                      className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.06] px-3 py-1.5 text-xs font-medium text-white/90"
                     >
-                      <span className="text-[10px] font-semibold text-brand">
+                      <span className="text-[10px] font-semibold text-highlight">
                         {String(index + 1).padStart(2, "0")}
                       </span>
                       {highlight}
@@ -159,7 +159,7 @@ export function AchievementCarousel({
                 {achievement.tech.map((tech) => (
                   <span
                     key={tech}
-                    className="border border-black/10 bg-white px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground"
+                    className="rounded-md border border-white/12 bg-black/30 px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/70"
                   >
                     {tech}
                   </span>
@@ -169,7 +169,7 @@ export function AchievementCarousel({
               {achievement.projectHref ? (
                 <a
                   href={achievement.projectHref}
-                  className="group mt-8 inline-flex w-fit items-center gap-2 border-b border-ink pb-1 text-sm font-semibold text-ink transition hover:border-brand hover:text-brand"
+                  className="group mt-8 inline-flex w-fit items-center gap-2 border-b border-white/30 pb-1 text-sm font-semibold text-white transition hover:border-highlight hover:text-highlight"
                 >
                   View UBMA CEIL case study
                   <ArrowUpRight

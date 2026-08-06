@@ -6,13 +6,14 @@ import { AchievementCarousel } from "@/components/achievements/achievement-carou
 
 export function Achievements() {
   return (
-    <section id="achievements" className="relative overflow-hidden bg-paper py-20 sm:py-28">
-      <div className="pointer-events-none absolute inset-0 grid-bg-dark opacity-40" />
+    <section id="achievements" className="relative isolate overflow-hidden bg-[#0a1020] py-20 text-white sm:py-28">
+      <div className="pointer-events-none absolute inset-0 grid-bg opacity-35" />
 
       <MaxWidthWrapper className="relative z-10">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+        <div className="grid gap-8 border-b border-white/12 pb-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <SectionHeader
+              theme="dark"
               eyebrow="Achievements / 03"
               title={
                 <>
@@ -25,7 +26,7 @@ export function Achievements() {
           </div>
 
           <Reveal delay={0.08} className="lg:col-span-5 lg:justify-self-end">
-            <p className="max-w-md text-sm leading-relaxed text-muted-foreground lg:text-right">
+            <p className="max-w-md text-base leading-relaxed text-white/70 lg:text-right">
               A record of hackathons, awards, and milestones connected to products I
               helped build.
             </p>

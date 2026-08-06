@@ -32,7 +32,7 @@ const contactFormSchema = z.object({
 type ContactFormValues = z.infer<typeof contactFormSchema>;
 
 const fieldClassName =
-  "mt-2 w-full border border-white/35 bg-white/[0.07] px-3 py-3 text-base text-white outline-none transition placeholder:text-white/45 hover:border-white/60 focus:border-highlight focus:bg-white/[0.12] focus:ring-2 focus:ring-highlight/50 aria-[invalid=true]:border-red-200 aria-[invalid=true]:focus:ring-red-200/50";
+  "mt-2 w-full rounded-lg border border-white/15 bg-white/[0.04] px-3 py-3 text-base text-white outline-none transition placeholder:text-white/40 hover:border-white/30 focus:border-highlight focus:bg-white/[0.08] focus:ring-2 focus:ring-highlight/50 aria-[invalid=true]:border-red-200 aria-[invalid=true]:focus:ring-red-200/50";
 
 export function Contact() {
   const submitLead = useServerFn(submitContactLead);
@@ -71,10 +71,10 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="relative isolate overflow-hidden bg-brand py-24 text-white sm:py-32"
+      className="relative isolate overflow-hidden bg-[#0a1020] py-24 text-white sm:py-32"
     >
-      <div className="pointer-events-none absolute inset-0 grid-bg opacity-50" />
-      <div className="pointer-events-none absolute inset-0 opacity-[0.12] noise-overlay mix-blend-overlay" />
+      <div className="pointer-events-none absolute inset-0 grid-bg opacity-30" />
+      <div className="pointer-events-none absolute inset-0 opacity-[0.08] noise-overlay mix-blend-overlay" />
 
       <MaxWidthWrapper className="relative">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
@@ -94,14 +94,14 @@ export function Contact() {
               steps, a rough timeline, and honest thoughts.
             </p>
 
-            <div className="mt-12 space-y-6 border-t border-white/25 pt-8">
+            <div className="mt-12 space-y-6 border-t border-white/12 pt-8">
               {socials.map((social) => (
                 <a
                   key={social.label}
                   href={social.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex items-center justify-between gap-6 border-b border-white/20 pb-4 text-lg"
+                  className="group flex items-center justify-between gap-6 border-b border-white/12 pb-4 text-lg"
                 >
                   <span className="font-display text-2xl">{social.label}</span>
                   <span className="flex items-center gap-2 text-white/85 transition group-hover:text-highlight">
@@ -117,7 +117,7 @@ export function Contact() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="inline-flex max-w-full rounded-full border border-white/30 bg-white/10 p-1">
+            <div className="inline-flex max-w-full rounded-full border border-white/15 bg-white/[0.06] p-1">
               <ModeButton
                 active={contactMode === "direct"}
                 onClick={() => setContactMode("direct")}
@@ -262,8 +262,8 @@ export function Contact() {
                 </p>
               </form>
             ) : (
-              <div className="mt-8 border border-white/30 bg-white/10 p-8 sm:p-10">
-                <div className="inline-flex items-center gap-2 bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-white">
+              <div className="mt-8 rounded-2xl border border-white/12 bg-white/[0.04] p-8 backdrop-blur-sm sm:p-10">
+                <div className="inline-flex items-center gap-2 rounded-md bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-white/80">
                   <CalendarClock size={14} />
                   Calendly
                 </div>
