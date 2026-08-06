@@ -54,17 +54,15 @@ export function ProjectBentoCard({
         to="/projects/$slug"
         params={{ slug: project.slug }}
         className={cn(
-          "group flex h-full min-h-[22rem] flex-col overflow-hidden rounded-[1.75rem] border bg-white text-ink shadow-sm transition duration-500 ease-premium hover:-translate-y-1 hover:border-brand/30 hover:shadow-xl",
+          "group flex h-full min-h-[22rem] flex-col overflow-hidden rounded-[1.75rem] border border-white/10 bg-white/[0.03] text-white shadow-sm transition duration-500 ease-premium hover:-translate-y-1 hover:border-brand/30 hover:bg-white/[0.06] hover:shadow-xl",
           featured &&
-            "min-h-[25rem] bg-[#0c1325] text-white shadow-[0_22px_70px_rgba(15,23,42,0.16)] hover:shadow-[0_28px_80px_rgba(15,23,42,0.22)]",
-          featured ? "border-white/12" : "border-black/10",
+            "min-h-[25rem] bg-[#0c1325] border-white/12 shadow-[0_22px_70px_rgba(15,23,42,0.16)] hover:shadow-[0_28px_80px_rgba(15,23,42,0.22)]",
         )}
       >
         <div
           className={cn(
-            "relative overflow-hidden border-b",
+            "relative overflow-hidden border-b border-white/10 bg-white/[0.03]",
             getImageHeight(index),
-            featured ? "border-white/12 bg-white/[0.04]" : "border-black/10 bg-secondary/60",
           )}
         >
           <MediaImage
@@ -85,22 +83,12 @@ export function ProjectBentoCard({
 
           <div
             aria-hidden="true"
-            className={cn(
-              "pointer-events-none absolute inset-0 opacity-80",
-              featured
-                ? "bg-[linear-gradient(180deg,rgba(12,19,37,0)_45%,rgba(12,19,37,0.5)_100%)]"
-                : "bg-[linear-gradient(180deg,rgba(255,255,255,0)_60%,rgba(255,255,255,0.36)_100%)]",
-            )}
+            className="pointer-events-none absolute inset-0 opacity-80 bg-[linear-gradient(180deg,rgba(12,19,37,0)_45%,rgba(12,19,37,0.5)_100%)]"
           />
         </div>
 
         <div className="flex flex-1 flex-col p-5 sm:p-6">
-          <div
-            className={cn(
-              "flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.18em]",
-              featured ? "text-white/58" : "text-muted-foreground",
-            )}
-          >
+          <div className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/58">
             <span className={featured ? "text-highlight" : "text-brand"}>
               {project.number}
             </span>
@@ -109,19 +97,14 @@ export function ProjectBentoCard({
 
           <h3
             className={cn(
-              "mt-3 font-display leading-[0.9]",
-              featured ? "text-5xl text-white sm:text-6xl" : "text-4xl text-ink sm:text-5xl",
+              "mt-3 font-display leading-[0.9] text-white",
+              featured ? "text-5xl sm:text-6xl" : "text-4xl sm:text-5xl",
             )}
           >
             {project.title}
           </h3>
 
-          <p
-            className={cn(
-              "mt-3 max-h-[3rem] overflow-hidden text-sm leading-relaxed",
-              featured ? "text-white/72" : "text-muted-foreground",
-            )}
-          >
+          <p className="mt-3 max-h-[3rem] overflow-hidden text-sm leading-relaxed text-white/72">
             {project.description}
           </p>
 
@@ -130,12 +113,9 @@ export function ProjectBentoCard({
               {project.tech.slice(0, featured ? 4 : 3).map((tech) => (
                 <span
                   key={tech}
-                  className={cn(
-                    "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium",
-                    featured ? "bg-white/[0.08] text-white/82" : "bg-secondary text-ink",
-                  )}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.08] px-2.5 py-1 text-[11px] font-medium text-white/82"
                 >
-                  <TechIcon tech={tech} color={featured ? "ffffff" : "0a0a0a"} />
+                  <TechIcon tech={tech} color="ffffff" />
                   {techStackMeta[tech].label}
                 </span>
               ))}
@@ -143,12 +123,7 @@ export function ProjectBentoCard({
 
             <span
               aria-hidden="true"
-              className={cn(
-                "grid h-10 w-10 shrink-0 place-items-center rounded-full border transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5",
-                featured
-                  ? "border-white/15 bg-white/[0.06] text-white"
-                  : "border-black/10 bg-white text-ink",
-              )}
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/15 bg-white/[0.06] text-white transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
             >
               <ArrowUpRight size={17} />
             </span>

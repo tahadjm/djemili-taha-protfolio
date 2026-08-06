@@ -11,12 +11,13 @@ export function SelectedWork() {
   const remainingProjects = Math.max(projects.length - selectedProjects.length, 0);
 
   return (
-    <section id="work" className="relative overflow-hidden bg-secondary/40 py-18 sm:py-24">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-black/10 to-transparent" />
+    <section id="work" className="relative overflow-hidden bg-[#0a1020] py-18 sm:py-24 text-white">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
 
       <MaxWidthWrapper>
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeader
+            theme="dark"
             eyebrow="Selected Work / 02"
             title={
               <>
@@ -28,14 +29,14 @@ export function SelectedWork() {
           />
 
           <Reveal delay={0.08} className="max-w-sm lg:text-right">
-            <p className="text-sm leading-relaxed text-muted-foreground">
+            <p className="text-sm leading-relaxed text-white/70">
               A compact preview of five projects. The full archive keeps the rest easy
               to browse without making the homepage feel endless.
             </p>
 
             <Link
               to="/work"
-              className="group mt-5 inline-flex items-center gap-2 border-b border-ink pb-1 text-sm font-semibold text-ink transition hover:border-brand hover:text-brand"
+              className="group mt-5 inline-flex items-center gap-2 border-b border-white/20 pb-1 text-sm font-semibold text-white transition hover:border-highlight hover:text-highlight"
             >
               View all projects
               <ArrowUpRight
@@ -56,7 +57,7 @@ export function SelectedWork() {
           <Reveal delay={0.1} className="mt-8 flex justify-center">
             <Link
               to="/work"
-              className="group inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-5 py-3 text-sm font-semibold text-ink shadow-sm transition hover:-translate-y-0.5 hover:border-brand/40 hover:text-brand hover:shadow-md"
+              className="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.08] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-white/[0.12] hover:border-brand/40 hover:text-brand hover:shadow-md"
             >
               Explore {remainingProjects} more project{remainingProjects === 1 ? "" : "s"}
               <ArrowUpRight
