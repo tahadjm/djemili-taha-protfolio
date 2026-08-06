@@ -5,8 +5,27 @@ import { MaxWidthWrapper } from "@/components/shared/max-width-wrapper";
 import { MediaImage } from "@/components/shared/media-image";
 import { ProjectCatalogCard } from "@/components/projects/project-bento-card";
 import { Reveal } from "@/components/shared/motion-primitives";
+import { SEO_CONFIG, SITE_URL } from "../lib/seo";
 
 export const Route = createFileRoute("/work")({
+  head: () => ({
+    meta: [
+      { title: `Selected Projects & Case Studies | Taha Djemili` },
+      {
+        name: "description",
+        content: `Explore the portfolio and archive of full-stack engineering projects developed by Taha Djemili (Djemili Taha Abdelwadoud). Web apps, mobile systems, and backends.`,
+      },
+      { property: "og:title", content: `Selected Projects & Case Studies | Taha Djemili` },
+      {
+        property: "og:description",
+        content: `Explore the portfolio and archive of full-stack engineering projects developed by Taha Djemili (Djemili Taha Abdelwadoud). Web apps, mobile systems, and backends.`,
+      },
+      { property: "og:url", content: `${SITE_URL}/work` },
+    ],
+    links: [
+      { rel: "canonical", href: `${SITE_URL}/work` },
+    ],
+  }),
   component: WorkPage,
 });
 

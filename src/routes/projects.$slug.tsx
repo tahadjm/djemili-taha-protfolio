@@ -2,13 +2,14 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { getProject, getNextProject } from "@/data/projects";
 import { techStackMeta } from "@/data/tech-meta";
-import type { Project, TechStack } from "@/types";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { MaxWidthWrapper } from "@/components/shared/max-width-wrapper";
 import { Reveal } from "@/components/shared/motion-primitives";
 import { TechIcon } from "@/components/shared/tech-icon";
 import { cn } from "@/lib/utils";
+import { SITE_URL } from "../lib/seo";
+import type { Project, TechStack } from "@/types";
 
 export const Route = createFileRoute("/projects/$slug")({
   loader: ({ params }): { project: Project; next: Project } => {
@@ -21,13 +22,18 @@ export const Route = createFileRoute("/projects/$slug")({
       return { meta: [{ title: "Project not found" }, { name: "robots", content: "noindex" }] };
     }
     const { project } = loaderData;
-    const title = `${project.title} — Case Study`;
+    const title = `${project.title} | Case Study by Taha Djemili`;
+    const description = `${project.title} case study: ${project.overview} Engineered by Taha Djemili (Djemili Taha Abdelwadoud).`;
     return {
       meta: [
         { title },
-        { name: "description", content: project.overview },
+        { name: "description", content: description },
         { property: "og:title", content: title },
-        { property: "og:description", content: project.overview },
+        { property: "og:description", content: description },
+        { property: "og:url", content: `${SITE_URL}/projects/${project.slug}` },
+      ],
+      links: [
+        { rel: "canonical", href: `${SITE_URL}/projects/${project.slug}` },
       ],
     };
   },
