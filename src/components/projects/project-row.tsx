@@ -24,7 +24,7 @@ export function ProjectRow({ project, index }: { project: Project; index: number
             <div
               className={cn(
                 "w-full overflow-hidden border border-black/10 bg-secondary/40 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1",
-                large ? "aspect-[16/10]" : "aspect-[4/3]",
+                large ? "aspect-16/10" : "aspect-4/3",
               )}
             >
               <img

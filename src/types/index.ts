@@ -6,7 +6,8 @@ export type ProjectSlug =
   | "gentina"
   | "ubma-ceil"
   | "capfun"
-  | "forest-adventure";
+  | "forest-adventure"
+  | string;
 
 /** Every technology referenced by a project or the tech-stack section. Add a member here + a matching entry in `techStackMeta` (src/data/tech-meta.ts) to extend. */
 export enum TechStack {

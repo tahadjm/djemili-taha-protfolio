@@ -8,6 +8,7 @@ import { Experience } from "@/components/sections/experience";
 import { TechStack } from "@/components/sections/tech-stack";
 import { About } from "@/components/sections/about";
 import { Contact } from "@/components/sections/contact";
+import { Achievements } from "@/components/sections/achievements";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -36,6 +37,7 @@ function HomePage() {
       <Hero />
       <Services />
       <SelectedWork />
+      <Achievements />
       <Experience />
       <TechStack />
       <About />

@@ -1,142 +1,233 @@
-import { motion, useReducedMotion } from "motion/react";
-import { ArrowDown, ArrowUpRight, Github, Mail, Phone } from "lucide-react";
-import { Spotlight } from "@/components/ui/spotlight";
+import { ArrowDown, ArrowUpRight, Github, Mail, MapPin, Phone } from "lucide-react";
+import { projects } from "@/data/projects";
 import { MaxWidthWrapper } from "@/components/shared/max-width-wrapper";
+import { AvatarImage } from "@/components/shared/avatar-image";
 
-const disciplines = ["Web platforms", "Mobile apps", "Backend systems"];
+const stats = [
+  {
+    value: "3+",
+    mobileLabel: "Experience",
+    desktopLabel: "Years building products",
+  },
+  {
+    value: String(projects.length),
+    mobileLabel: "Projects",
+    desktopLabel: "Projects in this portfolio",
+  },
+  {
+    value: "3",
+    mobileLabel: "Disciplines",
+    desktopLabel: "Web · Mobile · Backend",
+  },
+];
 
 export function Hero() {
-  const reduceMotion = useReducedMotion() ?? false;
-  const rise = (delay: number) =>
-    reduceMotion
-      ? {}
-      : {
-          initial: { opacity: 0, y: 24 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] as const },
-        };
-
   return (
-    <section id="top" className="relative isolate overflow-hidden bg-[#0c1325] text-white">
-      <div className="pointer-events-none absolute inset-0 grid-bg opacity-35" />
-      <Spotlight className="-left-1/4 -top-1/3 h-[120%] w-[120%] opacity-70" fill="#9eb5ff" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_75%_42%,rgba(90,121,220,0.25),transparent_28%),linear-gradient(120deg,rgba(255,255,255,0.04),transparent_38%)]" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#0c1325] to-transparent" />
-      <div className="pointer-events-none absolute inset-0 opacity-[0.11] noise-overlay mix-blend-overlay" />
+    <section id="top" className="relative isolate overflow-hidden bg-[#0a1020] text-white">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_82%_18%,rgba(91,112,171,0.16),transparent_30%),radial-gradient(circle_at_12%_2%,rgba(255,228,74,0.06),transparent_22%)]" />
 
-      <MaxWidthWrapper className="relative z-10 flex min-h-svh flex-col pb-8 pt-28 sm:min-h-[min(100svh,960px)] sm:pb-10 sm:pt-32">
-        <motion.div
-          {...rise(0)}
-          className="flex items-center justify-between gap-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-white/75"
-        >
-          <span>Portfolio / 2026</span>
-          <span className="hidden sm:inline">Djemili Taha Abdelwadoud</span>
-          <span>Annaba · Remote</span>
-        </motion.div>
+      <div className="pointer-events-none absolute inset-0 opacity-25 [background-image:linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:linear-gradient(to_bottom,black,transparent_88%)]" />
 
-        <div className="grid flex-1 items-center gap-12 py-14 lg:grid-cols-12 lg:py-8">
-          <div className="lg:col-span-7 xl:col-span-6">
-            <motion.div
-              {...rise(0.08)}
-              className="inline-flex items-center gap-2 border border-white/25 bg-white/[0.06] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/90 backdrop-blur-sm"
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-highlight opacity-70" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-highlight" />
-              </span>
-              Available for new projects
-            </motion.div>
+      <MaxWidthWrapper className="relative z-10 pb-10 pt-24 sm:pb-14 sm:pt-28 lg:pb-12 lg:pt-32">
+        <div className="grid gap-10 lg:min-h-[calc(100svh-8rem)] lg:grid-cols-12 lg:items-center lg:gap-14">
+          <div className="lg:col-span-8 xl:col-span-7">
+            <div className="overflow-hidden rounded-[1.5rem] border border-white/12 bg-white/[0.035] lg:hidden">
+              <div className="flex items-center gap-4 p-3.5">
+                <AvatarImage
+                  src="/images/profile.webp"
+                  alt="Taha Djemili"
+                  size="mobileHero"
+                  shape="rounded"
+                  frame="accent"
+                  loading="eager"
+                  fetchPriority="high"
+                  wrapperClassName="h-24 w-20 sm:h-28 sm:w-24"
+                  imageClassName="object-[50%_center] saturate-[0.9] contrast-[1.03]"
+                  fallbackLabel="Profile"
+                />
 
-            <motion.h1
-              {...rise(0.15)}
-              className="mt-7 max-w-3xl font-display text-[17vw] leading-[0.78] tracking-tight text-white sm:text-[7.75rem] lg:text-[8.8vw] xl:text-[8rem]"
-            >
-              FULL STACK
+                <div className="min-w-0 flex-1">
+                  <div className="inline-flex items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.18em] text-white/52 sm:text-[10px]">
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-highlight shadow-[0_0_0_4px_rgba(255,228,74,0.1)]" />
+                    Available for remote projects
+                  </div>
+
+                  <p className="mt-2 truncate text-base font-semibold text-white">Taha Djemili</p>
+
+                  <p className="mt-0.5 text-sm text-white/58">Software Engineer</p>
+
+                  <div className="mt-2 flex items-center gap-1.5 text-[11px] font-medium text-white/42">
+                    <MapPin size={12} />
+                    Annaba, Algeria
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between gap-4 border-t border-white/10 bg-black/10 px-4 py-3">
+                <div className="min-w-0">
+                  <p className="text-[9px] font-semibold uppercase tracking-[0.17em] text-white/38">
+                    Have a project in mind?
+                  </p>
+                  <p className="mt-0.5 truncate text-xs font-medium text-white/68">
+                    Let&apos;s discuss your product
+                  </p>
+                </div>
+
+                <a
+                  href="#contact"
+                  className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-highlight px-4 py-2.5 text-xs font-semibold text-ink transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  Contact me
+                  <ArrowUpRight
+                    size={14}
+                    className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  />
+                </a>
+              </div>
+            </div>
+
+            <div className="hidden lg:block">
+              <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/58">
+                <span className="h-2 w-2 rounded-full bg-highlight shadow-[0_0_0_4px_rgba(255,228,74,0.1)]" />
+                Available for remote projects
+              </div>
+
+              <p className="mt-5 text-base font-medium text-white/68">
+                Djemili Taha Abdelwadoud · Software Engineer
+              </p>
+            </div>
+
+            <h1 className="mt-7 max-w-4xl font-display text-[clamp(3.6rem,15vw,7.4rem)] leading-[0.84] tracking-[-0.015em] text-white sm:text-[clamp(4.8rem,10vw,7.4rem)]">
+              WEB, MOBILE,
               <br />
-              <span className="text-white/45">ENGINEER.</span>
-            </motion.h1>
+              <span className="text-white/46">AND BACKEND.</span>
+            </h1>
 
-            <motion.p
-              {...rise(0.22)}
-              className="mt-8 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg"
-            >
-              I turn ambitious product ideas into reliable web, mobile, and backend experiences -
-              designed with care, built to perform, and made to last.
-            </motion.p>
+            <p className="mt-6 max-w-2xl text-[15px] leading-7 text-white/70 sm:text-lg sm:leading-8">
+              I design and ship customer apps, internal tools, and backend systems — from the first
+              working release to production.
+            </p>
 
-            <motion.div {...rise(0.3)} className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-7 grid gap-3 sm:flex sm:flex-wrap sm:items-center">
               <a
                 href="#work"
-                className="group inline-flex items-center gap-2 bg-highlight px-6 py-3.5 text-sm font-semibold text-ink transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-highlight px-6 py-3 text-sm font-semibold text-ink transition hover:-translate-y-0.5 hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
               >
-                Explore selected work
+                View selected work
                 <ArrowUpRight
                   size={16}
                   className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                 />
               </a>
+
               <a
                 href="/resume.pdf"
-                className="group inline-flex items-center gap-2 border border-white/30 bg-white/[0.04] px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:border-white/60 hover:bg-white/[0.1] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/18 bg-white/[0.035] px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:border-white/35 hover:bg-white/[0.07] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
               >
                 Download resume
                 <ArrowDown size={16} />
               </a>
-            </motion.div>
-          </div>
-
-          <motion.div
-            {...rise(0.26)}
-            className="relative hidden lg:col-span-5 lg:block xl:col-span-6"
-            aria-hidden="true"
-          >
-            <div className="ml-auto aspect-square max-w-[34rem] border border-white/10 bg-white/[0.025] backdrop-blur-[2px]" />
-          </motion.div>
-        </div>
-
-        <motion.div
-          {...rise(0.38)}
-          className="flex flex-col justify-between gap-6 border-t border-white/15 pt-5 text-xs text-white/75 sm:flex-row sm:items-end"
-        >
-          <ul className="flex flex-wrap gap-x-5 gap-y-2 uppercase tracking-[0.15em]">
-            {disciplines.map((discipline) => (
-              <li key={discipline}>{discipline}</li>
-            ))}
-          </ul>
-          <div className="flex items-center justify-between gap-8 sm:justify-end">
-            <div className="flex items-center gap-4">
-              <a
-                href="https://github.com/tahadjm"
-                aria-label="GitHub"
-                className="transition hover:text-highlight"
-              >
-                <Github size={17} />
-              </a>
-              <a
-                href="mailto:djemili.contact@gmail.com"
-                aria-label="Email"
-                className="transition hover:text-highlight"
-              >
-                <Mail size={17} />
-              </a>
-              <a
-                href="tel:+213673303140"
-                aria-label="Phone"
-                className="transition hover:text-highlight"
-              >
-                <Phone size={17} />
-              </a>
             </div>
-            <a
-              href="#services"
-              aria-label="Scroll to services"
-              className="hidden items-center gap-2 uppercase tracking-[0.16em] transition hover:text-highlight sm:inline-flex"
-            >
-              Scroll to explore
-              <ArrowDown size={15} />
-            </a>
+
+            <dl className="mt-8 grid grid-cols-3 overflow-hidden rounded-[1.25rem] border border-white/12 bg-white/[0.025]">
+              {stats.map((stat, index) => (
+                <div
+                  key={stat.desktopLabel}
+                  className={`min-w-0 px-3 py-4 sm:px-5 sm:py-5 ${
+                    index > 0 ? "border-l border-white/12" : ""
+                  }`}
+                >
+                  <dd className="font-display text-3xl leading-none text-white sm:text-4xl">
+                    {stat.value}
+                  </dd>
+
+                  <dt className="mt-2 text-[8px] font-semibold uppercase leading-3 tracking-[0.1em] text-white/40 sm:text-[10px] sm:leading-4 sm:tracking-[0.13em]">
+                    <span className="sm:hidden">{stat.mobileLabel}</span>
+                    <span className="hidden sm:inline">{stat.desktopLabel}</span>
+                  </dt>
+                </div>
+              ))}
+            </dl>
+
+            <div className="mt-6 flex items-center justify-between gap-4 border-t border-white/12 pt-5">
+              <div className="hidden items-center gap-2 text-xs font-medium text-white/42 sm:flex">
+                <MapPin size={14} />
+                Annaba, Algeria · Working remotely
+              </div>
+
+              <div className="flex items-center gap-2 text-white/55">
+                <a
+                  href="https://github.com/tahadjm"
+                  aria-label="GitHub"
+                  className="grid h-10 w-10 place-items-center rounded-full border border-white/12 transition hover:border-white/32 hover:bg-white/[0.04] hover:text-highlight"
+                >
+                  <Github size={17} />
+                </a>
+
+                <a
+                  href="tel:+213673303140"
+                  aria-label="Phone"
+                  className="grid h-10 w-10 place-items-center rounded-full border border-white/12 transition hover:border-white/32 hover:bg-white/[0.04] hover:text-highlight"
+                >
+                  <Phone size={17} />
+                </a>
+
+                <a
+                  href="mailto:djemili.contact@gmail.com"
+                  aria-label="Email"
+                  className="grid h-10 w-10 place-items-center rounded-full border border-white/12 transition hover:border-white/32 hover:bg-white/[0.04] hover:text-highlight"
+                >
+                  <Mail size={17} />
+                </a>
+              </div>
+
+              <span className="text-right text-[9px] font-semibold uppercase leading-4 tracking-[0.13em] text-white/35 sm:hidden">
+                Annaba
+                <br />
+                Remote
+              </span>
+            </div>
           </div>
-        </motion.div>
+
+          <div className="relative hidden lg:col-span-4 lg:flex lg:justify-end xl:col-span-5">
+            <div className="w-fit">
+              <AvatarImage
+                src="/images/profile.webp"
+                alt="Taha Djemili holding his BITHACK award"
+                size="hero"
+                shape="rounded"
+                frame="accent"
+                glow
+                loading="eager"
+                fetchPriority="high"
+                imageClassName="object-[50%_center] saturate-[0.9] contrast-[1.03]"
+                fallbackLabel="Profile photo unavailable"
+                overlay={
+                  <div
+                    className="h-full w-full bg-[linear-gradient(180deg,transparent_58%,rgba(10,16,32,0.42)_100%)]"
+                    aria-hidden="true"
+                  />
+                }
+              />
+
+              <div className="mt-5 flex items-start justify-between gap-8 border-t border-white/14 pt-4">
+                <div>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/38">
+                    Recognition
+                  </p>
+                  <p className="mt-1 text-sm font-medium text-white/82">BITHACK 2026 · 3rd place</p>
+                </div>
+
+                <div className="text-right">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/38">
+                    Based in
+                  </p>
+                  <p className="mt-1 text-sm font-medium text-white/82">Annaba, Algeria</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </MaxWidthWrapper>
     </section>
   );

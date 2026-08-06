@@ -14,9 +14,6 @@ export function MaxWidthWrapper<T extends ElementType = "div">({
   const Component = (as ?? "div") as ElementType;
 
   return (
-    <Component
-      className={cn("mx-auto w-full max-w-[1400px] px-6 sm:px-10", className)}
-      {...props}
-    />
+    <Component className={cn("mx-auto w-full max-w-350 px-6 sm:px-10", className)} {...props} />
   );
 }

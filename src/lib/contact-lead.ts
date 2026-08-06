@@ -37,7 +37,7 @@ export const submitContactLead = createServerFn({ method: "POST" })
     }
 
     const apiKey = getRequiredEnv("RESEND_API_KEY");
-    const toEmail = process.env.RESEND_TO_EMAIL ?? "djemili.contact@gmail.com";
+    const toEmail = process.env.RESEND_TO_EMAIL ?? "taha.djm087@gmail.com";
     const fromEmail = process.env.RESEND_FROM_EMAIL ?? "Portfolio Lead <onboarding@resend.dev>";
 
     const escapedName = escapeHtml(data.name);

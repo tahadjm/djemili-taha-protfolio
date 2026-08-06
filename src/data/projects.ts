@@ -1,68 +1,68 @@
 import { TechStack, type Project } from "@/types";
 
 export const projects: Project[] = [
-  {
-    slug: "rihla",
-    number: "01",
-    title: "Rihla",
-    category: "Travel · Booking Platform",
-    description:
-      "A booking and operations platform for Umrah and tourism agencies — multi-organization, role-based, and built for real agency workflows.",
-    role: "Full-Stack Software Engineer",
-    year: "2026",
-    tech: [
-      TechStack.NextJS,
-      TechStack.TypeScript,
-      TechStack.PostgreSQL,
-      TechStack.DrizzleORM,
-      TechStack.BetterAuth,
-    ],
-    featured: true,
-    overview:
-      "Rihla is a booking and operations platform for Umrah and tourism agencies, unifying bookings, payments, documents, and multi-org collaboration in one system.",
-    problem:
-      "Agencies run bookings, payments, refunds, and pilgrim documents across spreadsheets and chat threads — with no shared source of truth and no role separation.",
-    solution:
-      "A multi-organization platform with role-based workflows for agents, managers, admins, and external collaborators, plus safe booking, payment, and document flows.",
-    responsibilities: [
-      "Built role-based workflows across multiple organizations",
-      "Hardened booking, payment, refund, and customer flows",
-      "Shipped multilingual UI, secure file storage, and PDF generation",
-      "Owned testing, production config, and performance work",
-    ],
-    images: [
-      {
-        src: "/placholder.svg",
-        url: "/placholder.svg",
-        alt: "Rihla project preview",
-        order: 1,
-      },
-    ],
-    engineering: [
-      {
-        title: "Role-based access",
-        body: "Fine-grained permissions across agents, managers, admins, and external collaborators in a multi-org model.",
-      },
-      {
-        title: "Safer business logic",
-        body: "Stronger validation across booking, payment, and refund flows to prevent inconsistent financial state.",
-      },
-      {
-        title: "Documents & PDFs",
-        body: "Secure file storage and PDF generation for contracts, vouchers, and traveler documents.",
-      },
-    ],
-    architecture:
-      "Next.js · TypeScript · PostgreSQL · Drizzle ORM · Better Auth · secure file storage · PDF generation.",
-    results: [
-      { label: "Org roles", value: "4+" },
-      { label: "Languages", value: "Multi" },
-      { label: "Status", value: "Live" },
-    ],
-  },
+  // {
+  //   slug: "rihla",
+  //   number: "01",
+  //   title: "Rihla",
+  //   category: "Travel · Booking Platform",
+  //   description:
+  //     "A booking and operations platform for Umrah and tourism agencies — multi-organization, role-based, and built for real agency workflows.",
+  //   role: "Full-Stack Software Engineer",
+  //   year: "2026",
+  //   tech: [
+  //     TechStack.NextJS,
+  //     TechStack.TypeScript,
+  //     TechStack.PostgreSQL,
+  //     TechStack.DrizzleORM,
+  //     TechStack.BetterAuth,
+  //   ],
+  //   featured: true,
+  //   overview:
+  //     "Rihla is a booking and operations platform for Umrah and tourism agencies, unifying bookings, payments, documents, and multi-org collaboration in one system.",
+  //   problem:
+  //     "Agencies run bookings, payments, refunds, and pilgrim documents across spreadsheets and chat threads — with no shared source of truth and no role separation.",
+  //   solution:
+  //     "A multi-organization platform with role-based workflows for agents, managers, admins, and external collaborators, plus safe booking, payment, and document flows.",
+  //   responsibilities: [
+  //     "Built role-based workflows across multiple organizations",
+  //     "Hardened booking, payment, refund, and customer flows",
+  //     "Shipped multilingual UI, secure file storage, and PDF generation",
+  //     "Owned testing, production config, and performance work",
+  //   ],
+  //   images: [
+  //     {
+  //       src: "/images/placholder.svg",
+  //       url: "/images/placholder.svg",
+  //       alt: "Rihla project preview",
+  //       order: 1,
+  //     },
+  //   ],
+  //   engineering: [
+  //     {
+  //       title: "Role-based access",
+  //       body: "Fine-grained permissions across agents, managers, admins, and external collaborators in a multi-org model.",
+  //     },
+  //     {
+  //       title: "Safer business logic",
+  //       body: "Stronger validation across booking, payment, and refund flows to prevent inconsistent financial state.",
+  //     },
+  //     {
+  //       title: "Documents & PDFs",
+  //       body: "Secure file storage and PDF generation for contracts, vouchers, and traveler documents.",
+  //     },
+  //   ],
+  //   architecture:
+  //     "Next.js · TypeScript · PostgreSQL · Drizzle ORM · Better Auth · secure file storage · PDF generation.",
+  //   results: [
+  //     { label: "Org roles", value: "4+" },
+  //     { label: "Languages", value: "Multi" },
+  //     { label: "Status", value: "Live" },
+  //   ],
+  // },
   {
     slug: "cap-compare",
-    number: "02",
+    number: "01",
     title: "Cap Compare",
     category: "InsurTech · Web & Mobile",
     description:
@@ -92,8 +92,8 @@ export const projects: Project[] = [
     ],
     images: [
       {
-        src: "/placholder.svg",
-        url: "/placholder.svg",
+        src: "/images/cap-compare/cover.webp",
+        url: "/images/cap-compare/cover.webp",
         alt: "Cap Compare project preview",
         order: 1,
       },
@@ -121,7 +121,7 @@ export const projects: Project[] = [
   },
   {
     slug: "repasgo",
-    number: "03",
+    number: "02",
     title: "RepasGo",
     category: "Food & Restaurants · Platform",
     description:
@@ -151,8 +151,8 @@ export const projects: Project[] = [
     ],
     images: [
       {
-        src: "/placholder.svg",
-        url: "/placholder.svg",
+        src: "/images/repasgo/cover.webp",
+        url: "/images/repasgo/cover.webp",
         alt: "RepasGo project preview",
         order: 1,
       },
@@ -175,90 +175,54 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "welcoss",
-    number: "04",
-    title: "Welcoss",
-    category: "Fleet Management · SaaS",
+    slug: "ecotil",
+    number: "03",
+    title: "Ecotil",
+    category: "Business Website · Digital Product",
     description:
-      "A fleet management platform for vehicles, users, forms, and operational data — end-to-end typed with tRPC.",
-    role: "Full-Stack Software Engineer",
-    year: "2026",
-    tech: [
-      TechStack.NextJS,
-      TechStack.TRPC,
-      TechStack.Prisma,
-      TechStack.TypeScript,
-      TechStack.PostgreSQL,
-    ],
-    overview:
-      "A typed full-stack fleet platform where every workflow — from vehicles to forms — is a first-class, reusable building block.",
-    problem:
-      "Fleet operations sprawl across spreadsheets and ad-hoc tools, with weak validation and no shared data model.",
-    solution:
-      "A typed Next.js + tRPC app with reusable components and validated workflows for vehicles, users, and operational data.",
-    responsibilities: [
-      "Reusable components and full-stack workflows",
-      "Database design and validation",
-      "tRPC procedures, debugging, and product improvements",
-    ],
-    images: [
-      {
-        src: "/placholder.svg",
-        url: "/placholder.svg",
-        alt: "Welcoss project preview",
-        order: 1,
-      },
-    ],
-    engineering: [
-      {
-        title: "End-to-end types",
-        body: "tRPC + Prisma give a single source of truth from database to client with zero hand-written glue.",
-      },
-    ],
-    architecture: "Next.js · tRPC · Prisma · PostgreSQL · TypeScript.",
-    results: [{ label: "Type-safety", value: "End-to-end" }],
-  },
-  {
-    slug: "gentina",
-    number: "05",
-    title: "Gentina",
-    category: "Merchant Platform · Web",
-    description:
-      "A merchant platform for orders, catalogs, promotions, wallets, and shop profiles — built on a reusable design system.",
+      "A polished product website for Ecotil — clear positioning, responsive sections, and a clean marketing experience for web visitors.",
     role: "Frontend Software Engineer",
-    year: "2025 – 2026",
-    tech: [TechStack.NextJS, TechStack.React, TechStack.TypeScript, TechStack.DjangoREST],
+    year: "2026",
+    tech: [TechStack.NextJS, TechStack.React, TechStack.TypeScript],
     overview:
-      "A merchant-facing platform where shop owners run their catalog, orders, promotions, and wallet from a single, consistent interface.",
+      "Ecotil is a public-facing product website focused on presenting the brand, product value, and key information through a clean responsive interface.",
     problem:
-      "Merchants were juggling scattered tools with inconsistent UX and no shared component language.",
+      "The product needed a professional web presence that explains the offer quickly, builds trust, and works well across desktop and mobile.",
     solution:
-      "A Next.js + TypeScript platform on a reusable design system, integrated with a Django REST backend and multilingual content.",
+      "A focused landing experience with structured sections, responsive layouts, clear calls to action, and a polished visual direction.",
     responsibilities: [
-      "Orders, catalog, promotions, wallets, and shop profile interfaces",
-      "Django REST integration and data fetching",
-      "Filtering, multilingual content, and error handling",
+      "Built responsive landing page sections",
+      "Implemented clean UI components and page structure",
+      "Optimized the experience for desktop and mobile visitors",
+      "Prepared the project for deployment on Vercel",
     ],
     images: [
       {
-        src: "/placholder.svg",
-        url: "/placholder.svg",
-        alt: "Gentina project preview",
+        src: "/images/ecotil/cover.webp",
+        url: "/images/ecotil/cover.webp",
+        alt: "Ecotil project preview",
         order: 1,
       },
     ],
     engineering: [
       {
-        title: "Design system",
-        body: "A reusable component library that unified merchant surfaces and kept iteration speed high.",
+        title: "Responsive marketing UI",
+        body: "Reusable sections and responsive layouts keep the website clear, polished, and easy to scan on every device.",
+      },
+      {
+        title: "Product positioning",
+        body: "Structured content blocks make the offer easier to understand and guide visitors toward the next action.",
       },
     ],
-    architecture: "Next.js · React · TypeScript · Django REST · reusable design system.",
-    results: [{ label: "Surfaces", value: "Merchant · Ops" }],
+    architecture: "Next.js · React · TypeScript · Vercel.",
+    results: [
+      { label: "Website", value: "Live" },
+      { label: "Scope", value: "Landing page" },
+    ],
   },
   {
     slug: "ubma-ceil",
-    number: "06",
+    number: "04",
     title: "UBMA CEIL",
     category: "EdTech · Web Platform",
     description:
@@ -285,8 +249,8 @@ export const projects: Project[] = [
     ],
     images: [
       {
-        src: "/placholder.svg",
-        url: "/placholder.svg",
+        src: "/images/ubma/cover.webp",
+        url: "/images/ubma/cover.webp",
         alt: "UBMA CEIL project preview",
         order: 1,
       },
@@ -302,7 +266,7 @@ export const projects: Project[] = [
   },
   {
     slug: "capfun",
-    number: "07",
+    number: "05",
     title: "CapFun Seraidi",
     category: "Leisure · Booking",
     description:
@@ -329,8 +293,8 @@ export const projects: Project[] = [
     ],
     images: [
       {
-        src: "/placholder.svg",
-        url: "/placholder.svg",
+        src: "/images/capfun/cover.webp",
+        url: "/images/capfun/cover.webp",
         alt: "CapFun Seraidi project preview",
         order: 1,
       },
@@ -346,7 +310,7 @@ export const projects: Project[] = [
   },
   {
     slug: "forest-adventure",
-    number: "08",
+    number: "06",
     title: "Forest Adventure",
     category: "Tourism · Multi-Park Booking",
     description:
@@ -373,8 +337,8 @@ export const projects: Project[] = [
     ],
     images: [
       {
-        src: "/placholder.svg",
-        url: "/placholder.svg",
+        src: "/images/placholder.svg",
+        url: "/images/placholder.svg",
         alt: "Forest Adventure project preview",
         order: 1,
       },
@@ -388,6 +352,88 @@ export const projects: Project[] = [
     architecture: "Next.js · NestJS · PostgreSQL · Prisma · TypeScript.",
     results: [{ label: "Parks", value: "Multi" }],
   },
+  {
+    slug: "welcoss",
+    number: "07",
+    title: "Welcoss",
+    category: "Fleet Management · SaaS",
+    description:
+      "A fleet management platform for vehicles, users, forms, and operational data — end-to-end typed with tRPC.",
+    role: "Full-Stack Software Engineer",
+    year: "2026",
+    tech: [
+      TechStack.NextJS,
+      TechStack.TRPC,
+      TechStack.Prisma,
+      TechStack.TypeScript,
+      TechStack.PostgreSQL,
+    ],
+    overview:
+      "A typed full-stack fleet platform where every workflow — from vehicles to forms — is a first-class, reusable building block.",
+    problem:
+      "Fleet operations sprawl across spreadsheets and ad-hoc tools, with weak validation and no shared data model.",
+    solution:
+      "A typed Next.js + tRPC app with reusable components and validated workflows for vehicles, users, and operational data.",
+    responsibilities: [
+      "Reusable components and full-stack workflows",
+      "Database design and validation",
+      "tRPC procedures, debugging, and product improvements",
+    ],
+    images: [
+      {
+        src: "/images/placholder.svg",
+        url: "/images/placholder.svg",
+        alt: "Welcoss project preview",
+        order: 1,
+      },
+    ],
+    engineering: [
+      {
+        title: "End-to-end types",
+        body: "tRPC + Prisma give a single source of truth from database to client with zero hand-written glue.",
+      },
+    ],
+    architecture: "Next.js · tRPC · Prisma · PostgreSQL · TypeScript.",
+    results: [{ label: "Type-safety", value: "End-to-end" }],
+  },
+  // {
+  //   slug: "gentina",
+  //   number: "05",
+  //   title: "Gentina",
+  //   category: "Merchant Platform · Web",
+  //   description:
+  //     "A merchant platform for orders, catalogs, promotions, wallets, and shop profiles — built on a reusable design system.",
+  //   role: "Frontend Software Engineer",
+  //   year: "2025 – 2026",
+  //   tech: [TechStack.NextJS, TechStack.React, TechStack.TypeScript, TechStack.DjangoREST],
+  //   overview:
+  //     "A merchant-facing platform where shop owners run their catalog, orders, promotions, and wallet from a single, consistent interface.",
+  //   problem:
+  //     "Merchants were juggling scattered tools with inconsistent UX and no shared component language.",
+  //   solution:
+  //     "A Next.js + TypeScript platform on a reusable design system, integrated with a Django REST backend and multilingual content.",
+  //   responsibilities: [
+  //     "Orders, catalog, promotions, wallets, and shop profile interfaces",
+  //     "Django REST integration and data fetching",
+  //     "Filtering, multilingual content, and error handling",
+  //   ],
+  //   images: [
+  //     {
+  //       src: "/images/placholder.svg",
+  //       url: "/images/placholder.svg",
+  //       alt: "Gentina project preview",
+  //       order: 1,
+  //     },
+  //   ],
+  //   engineering: [
+  //     {
+  //       title: "Design system",
+  //       body: "A reusable component library that unified merchant surfaces and kept iteration speed high.",
+  //     },
+  //   ],
+  //   architecture: "Next.js · React · TypeScript · Django REST · reusable design system.",
+  //   results: [{ label: "Surfaces", value: "Merchant · Ops" }],
+  // },
 ];
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
