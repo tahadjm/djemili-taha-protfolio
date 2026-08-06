@@ -2,7 +2,7 @@ import { writeFileSync, mkdirSync } from "fs";
 import { projects } from "../src/data/projects";
 
 // Determine the base site URL
-const SITE_URL = process.env.VITE_SITE_URL || "https://tahadjemili.dev";
+const SITE_URL = "https://djemili-taha-protfolio.vercel.app";
 
 function generateSitemap() {
   const staticRoutes = ["", "work"];
@@ -18,7 +18,7 @@ ${allRoutes
     <lastmod>${new Date().toISOString().split("T")[0]}</lastmod>
     <changefreq>${route === "" ? "weekly" : "monthly"}</changefreq>
     <priority>${route === "" ? "1.0" : route === "work" ? "0.8" : "0.6"}</priority>
-  </url>`
+  </url>`,
   )
   .join("\n")}
 </urlset>`;
@@ -28,7 +28,9 @@ ${allRoutes
   } catch (e) {}
 
   writeFileSync("public/sitemap.xml", sitemapXml, "utf-8");
-  console.log(`✅ Sitemap successfully generated at public/sitemap.xml with ${allRoutes.length} URLs.`);
+  console.log(
+    `✅ Sitemap successfully generated at public/sitemap.xml with ${allRoutes.length} URLs.`,
+  );
 }
 
 function generateRobotsTxt() {
