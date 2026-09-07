@@ -1,19 +1,8 @@
-import type { ComponentPropsWithoutRef, ElementType } from "react";
+import type { ComponentPropsWithoutRef } from "react";
 import { cn } from "@/lib/utils";
 
-type MaxWidthWrapperProps<T extends ElementType = "div"> = {
-  as?: T;
-  className?: string;
-} & Omit<ComponentPropsWithoutRef<T>, "as" | "className">;
-
-export function MaxWidthWrapper<T extends ElementType = "div">({
-  as,
-  className,
-  ...props
-}: MaxWidthWrapperProps<T>) {
-  const Component = (as ?? "div") as any;
-
+export function MaxWidthWrapper({ className, ...props }: ComponentPropsWithoutRef<"div">) {
   return (
-    <Component className={cn("mx-auto w-full max-w-350 px-6 sm:px-10", className)} {...props} />
+    <div className={cn("mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12", className)} {...props} />
   );
 }

@@ -1,12 +1,7 @@
-import { motion, useReducedMotion, type Variants } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 
 const ease = [0.22, 1, 0.36, 1] as const;
-
-export const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease } },
-};
 
 export function Reveal({
   children,
@@ -21,11 +16,11 @@ export function Reveal({
   return (
     <motion.div
       className={className}
-      initial={reduce ? false : "hidden"}
-      whileInView="show"
-      viewport={{ once: true, margin: "-80px" }}
-      variants={fadeUp}
-      transition={{ delay }}
+      initial={reduce ? false : { opacity: 0, y: 16 }}
+      animate={reduce ? { opacity: 1, y: 0 } : undefined}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.08 }}
+      transition={{ duration: reduce ? 0 : 0.5, delay: reduce ? 0 : delay, ease }}
     >
       {children}
     </motion.div>

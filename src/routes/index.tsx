@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Navbar } from "@/components/layout/navbar";
-import { Footer } from "@/components/layout/footer";
+import { SiteLayout } from "@/components/layout/site-layout";
 import { Hero } from "@/components/sections/hero";
 import { Services } from "@/components/sections/services";
 import { SelectedWork } from "@/components/sections/selected-work";
@@ -26,9 +25,7 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:url", content: `${SITE_URL}/` },
     ],
-    links: [
-      { rel: "canonical", href: `${SITE_URL}/` },
-    ],
+    links: [{ rel: "canonical", href: `${SITE_URL}/` }],
   }),
   component: HomePage,
 });
@@ -37,20 +34,18 @@ function HomePage() {
   const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
-    "name": SEO_CONFIG.fullName,
-    "alternateName": SEO_CONFIG.nameVariations,
-    "jobTitle": "Senior Full Stack Software Engineer",
-    "url": SITE_URL,
-    "image": `${SITE_URL}/images/profile.webp`,
-    "sameAs": [
-      "https://github.com/tahadjm",
-    ],
-    "address": {
+    name: SEO_CONFIG.fullName,
+    alternateName: SEO_CONFIG.nameVariations,
+    jobTitle: "Senior Full Stack Software Engineer",
+    url: SITE_URL,
+    image: `${SITE_URL}/images/profile.webp`,
+    sameAs: ["https://github.com/tahadjm"],
+    address: {
       "@type": "PostalAddress",
-      "addressLocality": "Annaba",
-      "addressCountry": "Algeria"
+      addressLocality: "Annaba",
+      addressCountry: "Algeria",
     },
-    "knowsAbout": [
+    knowsAbout: [
       "Software Engineering",
       "React",
       "Vue.js",
@@ -61,26 +56,24 @@ function HomePage() {
       "Mobile Development",
       "Database Design",
       "Backend Architecture",
-      "API Development"
-    ]
+      "API Development",
+    ],
   };
 
   return (
-    <main className="min-h-screen bg-[#0a1020]">
+    <SiteLayout>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
       />
-      <Navbar />
       <Hero />
-      <Services />
       <SelectedWork />
+      <Services />
       <Achievements />
       <Experience />
       <TechStack />
       <About />
       <Contact />
-      <Footer />
-    </main>
+    </SiteLayout>
   );
 }

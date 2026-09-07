@@ -84,7 +84,7 @@ export function AvatarImage({
           <div
             aria-hidden="true"
             className={classes(
-              "pointer-events-none absolute -inset-[3px] -z-10 bg-white/[0.06]",
+              "pointer-events-none absolute -inset-[3px] -z-10 bg-secondary",
               shapeClass,
             )}
           />
@@ -121,9 +121,9 @@ export function AvatarImage({
 
       <div
         className={classes(
-          "relative h-full w-full overflow-hidden bg-[#10182a]",
+          "relative h-full w-full overflow-hidden bg-card",
           shapeClass,
-          accentFrame ? "ring-1 ring-inset ring-white/12" : "border border-white/15",
+          accentFrame ? "ring-1 ring-inset ring-white/12" : "border border-border",
         )}
       >
         <MediaImage
@@ -135,7 +135,7 @@ export function AvatarImage({
           wrapperClassName="h-full w-full"
           imageClassName={classes("object-cover object-center", imageClassName)}
           loadingClassName="bg-white/[0.05]"
-          fallbackClassName="bg-[#10182a] text-white/55"
+          fallbackClassName="bg-card text-muted-foreground"
           fallbackLabel={fallbackLabel}
           onLoad={onLoad}
           onError={onError}

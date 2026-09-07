@@ -15,13 +15,13 @@ export function ImagePlaceholder({
     tone === "brand"
       ? "bg-brand text-brand-foreground"
       : tone === "dark"
-        ? "bg-ink text-white"
-        : "bg-secondary text-ink";
+        ? "bg-ink text-foreground"
+        : "bg-secondary text-foreground";
   return (
     <div className={cn("relative overflow-hidden isolate", toneClasses, className)}>
       <div className="absolute inset-0 grid-bg-dark opacity-40" />
       <div className="absolute inset-0 flex flex-col justify-between p-6 sm:p-8">
-        <div className="flex items-center justify-between text-[10px] font-medium uppercase tracking-[0.2em] opacity-70">
+        <div className="flex items-center justify-between text-[11px] font-medium uppercase tracking-[0.2em] opacity-70">
           <span>Image / {String(index).padStart(2, "0")}</span>
           <span>Placeholder</span>
         </div>

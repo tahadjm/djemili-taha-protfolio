@@ -2,8 +2,8 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { getProject, getNextProject } from "@/data/projects";
 import { techStackMeta } from "@/data/tech-meta";
-import { Navbar } from "@/components/layout/navbar";
-import { Footer } from "@/components/layout/footer";
+import { SiteLayout } from "@/components/layout/site-layout";
+import { MediaImage } from "@/components/shared/media-image";
 import { MaxWidthWrapper } from "@/components/shared/max-width-wrapper";
 import { Reveal } from "@/components/shared/motion-primitives";
 import { TechIcon } from "@/components/shared/tech-icon";
@@ -32,46 +32,43 @@ export const Route = createFileRoute("/projects/$slug")({
         { property: "og:description", content: description },
         { property: "og:url", content: `${SITE_URL}/projects/${project.slug}` },
       ],
-      links: [
-        { rel: "canonical", href: `${SITE_URL}/projects/${project.slug}` },
-      ],
+      links: [{ rel: "canonical", href: `${SITE_URL}/projects/${project.slug}` }],
     };
   },
   component: CaseStudy,
 });
 
 function CaseStudy() {
-  const { project, next } = Route.useLoaderData() as { project: Project; next: Project };
+  const { project, next } = Route.useLoaderData();
   const projectImages = [...project.images].sort((a, b) => a.order - b.order);
 
   return (
-    <div className="bg-white">
-      <Navbar />
-
-      <section className="relative isolate overflow-hidden bg-brand pb-24 pt-40 text-white sm:pt-48">
-        <div className="pointer-events-none absolute inset-0 grid-bg opacity-50" />
+    <SiteLayout>
+      <section className="page-intro">
         <MaxWidthWrapper className="relative">
           <Link
-            to="/"
-            className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-white/70 hover:text-white"
+            to="/work"
+            className="inline-flex items-center gap-2 min-h-11 text-sm text-muted-foreground transition-colors hover:text-highlight"
           >
             <ArrowLeft size={14} /> Back to work
           </Link>
-          <div className="mt-10 flex items-center gap-4 text-xs uppercase tracking-[0.2em] text-white/70">
-            <span className="font-display text-lg text-highlight">{project.number}</span>
-            <span>{project.category}</span>
-            <span>· {project.year}</span>
-          </div>
-          <h1 className="mt-6 font-display text-7xl leading-[0.9] sm:text-8xl md:text-9xl">
-            {project.title}
-          </h1>
-          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-white/85">{project.overview}</p>
+          <Reveal>
+            <div className="mt-8 flex flex-wrap items-center gap-4 text-xs uppercase tracking-[0.2em] text-muted-foreground">
+              <span className="font-display text-lg text-highlight">{project.number}</span>
+              <span>{project.category}</span>
+              <span>· {project.year}</span>
+            </div>
+            <h1 className="page-title mt-6">{project.title}</h1>
+            <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+              {project.overview}
+            </p>
+          </Reveal>
         </MaxWidthWrapper>
       </section>
 
-      <section className="py-24">
+      <section className="section-space">
         <MaxWidthWrapper>
-          <div className="grid gap-10 border-y border-black/10 py-10 md:grid-cols-4">
+          <div className="grid gap-8 border-b border-border pb-10 sm:grid-cols-2 lg:grid-cols-4">
             <Meta k="Role" v={project.role} />
             <Meta k="Year" v={project.year} />
             <Meta k="Category" v={project.category} />
@@ -87,24 +84,24 @@ function CaseStudy() {
             </div>
           </div>
 
-          <div className="mt-24 grid gap-16 md:grid-cols-12">
-            <TextBlock className="md:col-span-6" eyebrow="Problem" title="What was wrong.">
+          <div className="mt-16 sm:mt-20 grid gap-16 md:grid-cols-12">
+            <TextBlock className="md:col-span-6" eyebrow="Problem" title="The challenge.">
               {project.problem}
             </TextBlock>
-            <TextBlock className="md:col-span-6" eyebrow="Solution" title="What we built.">
+            <TextBlock className="md:col-span-6" eyebrow="Solution" title="The approach.">
               {project.solution}
             </TextBlock>
           </div>
 
-          <div className="mt-24">
+          <div className="mt-16 sm:mt-20">
             <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
               Responsibilities
             </div>
             <ul className="mt-8 grid gap-6 md:grid-cols-2">
               {project.responsibilities.map((r, i) => (
-                <li key={i} className="flex gap-4 border-t border-black/10 pt-6">
+                <li key={i} className="flex gap-4 border-t border-border pt-6">
                   <span className="font-display text-brand">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="text-base text-ink">{r}</span>
+                  <span className="text-base text-foreground">{r}</span>
                 </li>
               ))}
             </ul>
@@ -112,10 +109,10 @@ function CaseStudy() {
         </MaxWidthWrapper>
       </section>
 
-      <section className="bg-secondary/40 py-24">
+      <section className="bg-card section-space">
         <MaxWidthWrapper>
           <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
-            Project Image
+            A closer look
           </div>
           <div className="mt-8 grid gap-6 md:grid-cols-6">
             {projectImages.map((image, i) => (
@@ -127,18 +124,20 @@ function CaseStudy() {
                 <a
                   href={image.url}
                   className={cn(
-                    "block overflow-hidden border border-black/10 bg-white",
-                    i === 0 ? "aspect-[21/9]" : "aspect-[4/3]",
+                    "group block overflow-hidden rounded-2xl border border-border bg-secondary",
+                    i === 0 ? "aspect-[16/10]" : "aspect-[4/3]",
                   )}
                 >
-                  <img
+                  <MediaImage
+                    wrapperClassName="h-full w-full"
+                    fallbackLabel={`${project.title} — preview coming soon`}
                     src={image.src}
                     alt={image.alt}
                     loading={i === 0 ? "eager" : "lazy"}
                     decoding="async"
                     fetchPriority={i === 0 ? "high" : "auto"}
                     sizes={i === 0 ? "(min-width: 768px) 90vw, 100vw" : "50vw"}
-                    className="h-full w-full object-contain p-10 sm:p-16"
+                    imageClassName="object-contain transition-transform duration-500 group-hover:scale-[1.02]"
                   />
                 </a>
               </Reveal>
@@ -147,21 +146,21 @@ function CaseStudy() {
         </MaxWidthWrapper>
       </section>
 
-      <section className="py-24">
+      <section className="section-space">
         <MaxWidthWrapper>
           <div className="grid gap-16 md:grid-cols-12">
             <div className="md:col-span-7">
               <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
                 Engineering Decisions
               </div>
-              <ol className="mt-8 divide-y divide-black/10 border-y border-black/10">
+              <ol className="mt-8 divide-y divide-border border-y border-border">
                 {project.engineering.map((e, i) => (
                   <li key={i} className="grid grid-cols-12 gap-4 py-6">
                     <span className="col-span-2 font-display text-2xl text-brand">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <div className="col-span-10">
-                      <h3 className="font-display text-2xl text-ink">{e.title}</h3>
+                      <h3 className="font-display text-2xl text-foreground">{e.title}</h3>
                       <p className="mt-2 text-base text-muted-foreground">{e.body}</p>
                     </div>
                   </li>
@@ -172,13 +171,13 @@ function CaseStudy() {
               <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
                 Architecture
               </div>
-              <p className="mt-8 font-display text-2xl leading-tight text-ink sm:text-3xl">
+              <p className="mt-8 text-base leading-8 text-muted-foreground">
                 {project.architecture}
               </p>
             </div>
           </div>
 
-          <div className="mt-24 border-t border-black/10 pt-12">
+          <div className="mt-16 sm:mt-20 border-t border-border pt-12">
             <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Results</div>
             <dl className="mt-8 grid gap-10 sm:grid-cols-3">
               {project.results.map((r) => (
@@ -186,7 +185,9 @@ function CaseStudy() {
                   <dt className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
                     {r.label}
                   </dt>
-                  <dd className="mt-3 font-display text-6xl text-ink">{r.value}</dd>
+                  <dd className="mt-3 font-display text-2xl leading-snug text-foreground sm:text-3xl">
+                    {r.value}
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -194,15 +195,17 @@ function CaseStudy() {
         </MaxWidthWrapper>
       </section>
 
-      <section className="bg-ink py-24 text-white">
+      <section className="bg-card section-space border-y border-border">
         <MaxWidthWrapper>
-          <div className="text-xs uppercase tracking-[0.2em] text-white/60">Next project</div>
+          <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
+            Next project
+          </div>
           <Link
             to="/projects/$slug"
             params={{ slug: next.slug }}
             className="group mt-6 flex items-end justify-between gap-8"
           >
-            <span className="font-display text-6xl leading-none transition group-hover:text-highlight sm:text-8xl">
+            <span className="min-w-0 font-display text-3xl leading-tight transition group-hover:text-highlight sm:text-5xl">
               {next.title}
             </span>
             <ArrowUpRight
@@ -212,9 +215,7 @@ function CaseStudy() {
           </Link>
         </MaxWidthWrapper>
       </section>
-
-      <Footer />
-    </div>
+    </SiteLayout>
   );
 }
 
@@ -222,15 +223,15 @@ function Meta({ k, v }: { k: string; v: string }) {
   return (
     <div>
       <div className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">{k}</div>
-      <div className="mt-2 text-base text-ink">{v}</div>
+      <div className="mt-2 text-base text-foreground">{v}</div>
     </div>
   );
 }
 
 function TechChip({ tech }: { tech: TechStack }) {
   return (
-    <span className="flex items-center gap-2 bg-secondary px-3 py-1.5 text-sm text-ink">
-      <TechIcon tech={tech} color="0a0a0a" />
+    <span className="flex items-center gap-2 rounded-full border border-border bg-secondary px-3 py-1.5 text-xs text-foreground">
+      <TechIcon tech={tech} color="f5f3eb" />
       {techStackMeta[tech].label}
     </span>
   );
@@ -250,7 +251,7 @@ function TextBlock({
   return (
     <div className={className}>
       <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{eyebrow}</div>
-      <h2 className="mt-4 font-display text-4xl leading-[0.95] text-ink sm:text-5xl">{title}</h2>
+      <h2 className="section-title mt-4">{title}</h2>
       <p className="mt-6 text-base leading-relaxed text-muted-foreground">{children}</p>
     </div>
   );

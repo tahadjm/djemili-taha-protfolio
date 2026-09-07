@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
 import { Reveal } from "./motion-primitives";
 
 export function SectionHeader({
@@ -6,43 +7,31 @@ export function SectionHeader({
   title,
   description,
   align = "left",
-  theme = "dark",
 }: {
   eyebrow: string;
   title: ReactNode;
   description?: string;
   align?: "left" | "center";
-  theme?: "light" | "dark";
 }) {
-  const isDark = theme === "dark";
-
+  const centered = align === "center";
   return (
-    <div className={align === "center" ? "text-center mx-auto max-w-3xl" : "max-w-3xl"}>
+    <div className={cn("max-w-3xl", centered && "mx-auto text-center")}>
       <Reveal>
-        <div
-          className={`flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] ${
-            isDark ? "text-white/68" : "text-muted-foreground"
-          }`}
-        >
+        <div className={cn("eyebrow flex items-center gap-3", centered && "justify-center")}>
           <span className="h-px w-8 bg-highlight" />
           {eyebrow}
         </div>
       </Reveal>
       <Reveal delay={0.05}>
-        <h2
-          className={`mt-6 font-display text-5xl leading-[0.95] sm:text-6xl md:text-7xl ${
-            isDark ? "text-white" : "text-ink"
-          }`}
-        >
-          {title}
-        </h2>
+        <h2 className="section-title mt-5">{title}</h2>
       </Reveal>
       {description && (
         <Reveal delay={0.1}>
           <p
-            className={`mt-6 max-w-xl text-base leading-relaxed sm:text-lg ${
-              isDark ? "text-white/70" : "text-muted-foreground"
-            }`}
+            className={cn(
+              "mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg",
+              centered && "mx-auto",
+            )}
           >
             {description}
           </p>

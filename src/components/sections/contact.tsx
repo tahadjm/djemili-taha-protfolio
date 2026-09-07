@@ -32,7 +32,7 @@ const contactFormSchema = z.object({
 type ContactFormValues = z.infer<typeof contactFormSchema>;
 
 const fieldClassName =
-  "mt-2 w-full rounded-lg border border-white/15 bg-white/[0.04] px-3 py-3 text-base text-white outline-none transition placeholder:text-white/40 hover:border-white/30 focus:border-highlight focus:bg-white/[0.08] focus:ring-2 focus:ring-highlight/50 aria-[invalid=true]:border-red-200 aria-[invalid=true]:focus:ring-red-200/50";
+  "mt-2 w-full rounded-lg border border-input bg-card px-4 py-3 text-base font-normal normal-case tracking-normal text-foreground outline-none transition placeholder:text-muted-foreground hover:border-highlight/70 focus:border-highlight focus:bg-white/[0.08] focus:ring-2 focus:ring-highlight/50 aria-[invalid=true]:border-red-200 aria-[invalid=true]:focus:ring-red-200/50";
 
 export function Contact() {
   const submitLead = useServerFn(submitContactLead);
@@ -71,53 +71,51 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="relative isolate overflow-hidden bg-[#0a1020] py-24 text-white sm:py-32"
+      className="relative isolate overflow-hidden bg-background section-space text-foreground"
     >
-      <div className="pointer-events-none absolute inset-0 grid-bg opacity-30" />
       <div className="pointer-events-none absolute inset-0 opacity-[0.08] noise-overlay mix-blend-overlay" />
 
       <MaxWidthWrapper className="relative">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-6">
-            <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-white/85">
+            <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-foreground">
               <span className="h-px w-8 bg-current opacity-70" />
-              Contact / 06
+              Contact
             </div>
-            <h2 className="mt-6 font-display text-6xl leading-[0.9] text-white sm:text-7xl md:text-8xl">
-              Have a<br />
-              project
+            <h2 className="mt-6 section-title">
+              Let’s build
               <br />
-              <span className="bg-highlight px-2 text-ink">in mind?</span>
+              <span className="text-highlight">something useful.</span>
             </h2>
-            <p className="mt-8 max-w-md text-base leading-relaxed text-white/90">
+            <p className="mt-8 max-w-md text-base leading-relaxed text-foreground">
               Tell me what you&apos;re building. I&apos;ll reply within one business day with next
               steps, a rough timeline, and honest thoughts.
             </p>
 
-            <div className="mt-12 space-y-6 border-t border-white/12 pt-8">
+            <div className="mt-12 space-y-6 border-t border-border pt-8">
               {socials.map((social) => (
                 <a
                   key={social.label}
                   href={social.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex items-center justify-between gap-6 border-b border-white/12 pb-4 text-lg"
+                  className="group flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-border pb-4 text-sm"
                 >
-                  <span className="font-display text-2xl">{social.label}</span>
-                  <span className="flex items-center gap-2 text-white/85 transition group-hover:text-highlight">
+                  <span className="text-sm font-medium">{social.label}</span>
+                  <span className="flex min-w-0 items-center gap-2 break-all text-muted-foreground transition group-hover:text-highlight">
                     {social.handle}
                     <ArrowUpRight size={16} />
                   </span>
                 </a>
               ))}
-              <div className="text-xs font-medium uppercase tracking-[0.2em] text-white/75">
+              <div className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
                 {location}
               </div>
             </div>
           </div>
 
           <div className="lg:col-span-6">
-            <div className="inline-flex max-w-full rounded-full border border-white/15 bg-white/[0.06] p-1">
+            <div className="inline-flex max-w-full rounded-full border border-border bg-secondary p-1">
               <ModeButton
                 active={contactMode === "direct"}
                 onClick={() => setContactMode("direct")}
@@ -198,11 +196,11 @@ export function Contact() {
                       className={fieldClassName}
                       defaultValue=""
                     >
-                      <option value="" disabled className="text-ink">
+                      <option value="" disabled className="bg-card text-foreground">
                         Select a project type
                       </option>
                       {projectTypes.map((type) => (
-                        <option key={type} value={type} className="text-ink">
+                        <option key={type} value={type} className="bg-card text-foreground">
                           {type}
                         </option>
                       ))}
@@ -231,7 +229,7 @@ export function Contact() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="mt-8 inline-flex items-center gap-2 bg-highlight px-8 py-4 text-sm font-semibold text-ink transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-60"
+                  className="button-primary mt-8 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {isSubmitting ? "Sending…" : sent ? "Message sent" : "Send message"}
                   <ArrowUpRight size={16} />
@@ -248,13 +246,13 @@ export function Contact() {
                   </p>
                 ) : null}
 
-                <p className="mt-6 text-sm text-white/85">
+                <p className="mt-6 text-sm text-foreground">
                   Prefer live alignment?{" "}
                   <a
                     href={calendlyThirtyMinUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="font-semibold text-highlight underline decoration-highlight/70 underline-offset-4 hover:text-white"
+                    className="font-semibold text-highlight underline decoration-highlight/70 underline-offset-4 hover:text-foreground"
                   >
                     Book a 30-minute call
                   </a>
@@ -262,15 +260,15 @@ export function Contact() {
                 </p>
               </form>
             ) : (
-              <div className="mt-8 rounded-2xl border border-white/12 bg-white/[0.04] p-8 backdrop-blur-sm sm:p-10">
-                <div className="inline-flex items-center gap-2 rounded-md bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-white/80">
+              <div className="mt-8 rounded-2xl border border-border bg-card p-8 backdrop-blur-sm sm:p-10">
+                <div className="inline-flex items-center gap-2 rounded-md bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                   <CalendarClock size={14} />
                   Calendly
                 </div>
-                <h3 className="mt-5 font-display text-4xl leading-[0.95] text-white sm:text-5xl">
+                <h3 className="mt-5 font-display text-2xl leading-tight text-foreground sm:text-3xl">
                   30 minutes to map your project clearly.
                 </h3>
-                <p className="mt-4 max-w-md text-white/90">
+                <p className="mt-4 max-w-md text-foreground">
                   Ideal if you want fast technical direction, scope feedback, or delivery planning
                   before kickoff.
                 </p>
@@ -278,7 +276,7 @@ export function Contact() {
                   href={calendlyThirtyMinUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-8 inline-flex items-center gap-2 bg-highlight px-8 py-4 text-sm font-semibold text-ink transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                  className="button-primary mt-8"
                 >
                   Schedule the call
                   <ArrowUpRight size={16} />
@@ -306,7 +304,7 @@ function FormField({
   children: React.ReactNode;
 }) {
   return (
-    <label className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-white/90">
+    <label className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-foreground">
       {label}
       {required ? (
         <span aria-hidden="true" className="ml-1 text-highlight">
@@ -340,7 +338,8 @@ function ModeButton({
     <button
       type="button"
       onClick={onClick}
-      className={`min-h-11 rounded-full px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] transition ${active ? "bg-highlight text-ink" : "text-white hover:text-white"}`}
+      aria-pressed={active}
+      className={`min-h-11 rounded-full px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] transition ${active ? "bg-highlight text-ink" : "text-foreground hover:text-foreground"}`}
     >
       {label}
     </button>

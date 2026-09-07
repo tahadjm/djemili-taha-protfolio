@@ -7,11 +7,9 @@ import { MaxWidthWrapper } from "@/components/shared/max-width-wrapper";
 import { AvatarImage } from "@/components/shared/avatar-image";
 
 const navigation = [
-  { label: "Services", hash: "#services" },
   { label: "Work", hash: "#work" },
-  { label: "Experience", hash: "#experience" },
-  { label: "Stack", hash: "#stack" },
   { label: "About", hash: "#about" },
+  { label: "Contact", hash: "#contact" },
 ] as const;
 
 export function Navbar() {
@@ -43,25 +41,19 @@ export function Navbar() {
 
     if (sections.length === 0) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visibleEntry = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-
-        if (visibleEntry?.target instanceof HTMLElement) {
-          setActiveHash(`#${visibleEntry.target.id}`);
-        }
-      },
-      {
-        rootMargin: "-22% 0px -62% 0px",
-        threshold: [0, 0.05, 0.15],
-      },
-    );
-
-    sections.forEach((section) => observer.observe(section));
-
-    return () => observer.disconnect();
+    const updateActiveSection = () => {
+      const current = [...sections]
+        .reverse()
+        .find((section) => section.getBoundingClientRect().top <= window.innerHeight * 0.3);
+      setActiveHash(current ? `#${current.id}` : "");
+    };
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("resize", updateActiveSection);
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("resize", updateActiveSection);
+    };
   }, [pathname]);
 
   useEffect(() => {
@@ -91,8 +83,8 @@ export function Navbar() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 border-b transition duration-300",
         compact
-          ? "border-white/10 bg-[#0a1020]/92 backdrop-blur-xl"
-          : "border-transparent bg-[#0a1020]/72 backdrop-blur-md",
+          ? "border-border bg-background/95 backdrop-blur-xl"
+          : "border-border bg-background/95 backdrop-blur-md",
       )}
     >
       <MaxWidthWrapper
@@ -103,7 +95,7 @@ export function Navbar() {
       >
         <Link
           to="/"
-          className="group flex min-w-0 flex-1 items-center gap-3 text-white sm:flex-none"
+          className="group flex min-w-0 flex-1 items-center gap-3 text-foreground sm:flex-none"
           aria-label="Taha Djemili home"
         >
           <AvatarImage
@@ -122,16 +114,19 @@ export function Navbar() {
               Taha Djemili
             </span>
 
-            <span className="hidden text-[10px] font-medium uppercase tracking-[0.16em] text-white/42 sm:block">
+            <span className="hidden text-[11px] font-medium uppercase tracking-[0.16em] text-muted-foreground sm:block">
               Software Engineer
             </span>
           </span>
         </Link>
 
-        <nav className="hidden lg:block" aria-label="Primary navigation">
+        <nav className="hidden md:block" aria-label="Primary navigation">
           <ul className="flex items-center gap-1">
             {navigation.map((item) => {
-              const active = activeHash === item.hash;
+              const active =
+                activeHash === item.hash ||
+                (item.hash === "#work" &&
+                  (pathname === "/work" || pathname.startsWith("/projects/")));
 
               return (
                 <li key={item.hash}>
@@ -140,7 +135,7 @@ export function Navbar() {
                     aria-current={active ? "location" : undefined}
                     className={cn(
                       "relative block px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-highlight",
-                      active ? "text-white" : "text-white/56 hover:text-white",
+                      active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
                     )}
                   >
                     {item.label}
@@ -163,7 +158,7 @@ export function Navbar() {
           <a
             href={hrefFor("#contact")}
             aria-label="Contact Taha"
-            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-highlight px-3.5 text-xs font-semibold text-ink transition hover:-translate-y-0.5 hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:hidden"
+            className="inline-flex h-11 items-center gap-1.5 rounded-full bg-highlight px-3.5 text-xs font-semibold text-ink transition hover:-translate-y-0.5 hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:hidden"
           >
             <Mail size={14} />
             Contact
@@ -171,9 +166,9 @@ export function Navbar() {
 
           <a
             href={hrefFor("#contact")}
-            className="hidden items-center gap-2 rounded-full bg-highlight px-4 py-2.5 text-sm font-semibold text-ink transition hover:-translate-y-0.5 hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:inline-flex"
+            className="hidden min-h-11 items-center gap-2 rounded-full bg-highlight px-4 py-2.5 text-sm font-semibold text-ink transition hover:-translate-y-0.5 hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:inline-flex"
           >
-            Start a project
+            Let’s talk
             <ArrowUpRight size={15} />
           </a>
 
@@ -183,7 +178,7 @@ export function Navbar() {
             aria-expanded={open}
             aria-controls="mobile-navigation"
             onClick={() => setOpen((value) => !value)}
-            className="grid h-10 w-10 place-items-center rounded-full border border-white/18 text-white transition hover:border-white/35 hover:bg-white/[0.05] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-highlight lg:hidden"
+            className="grid h-11 w-11 place-items-center rounded-full border border-border text-foreground transition hover:border-border hover:bg-white/[0.05] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-highlight md:hidden"
           >
             {open ? <X size={18} /> : <Menu size={18} />}
           </button>
@@ -201,23 +196,28 @@ export function Navbar() {
               duration: 0.22,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="overflow-hidden border-t border-white/10 bg-[#0a1020]/98 lg:hidden"
+            className="overflow-hidden border-t border-border bg-background/98 md:hidden"
           >
             <MaxWidthWrapper className="py-5">
               <nav aria-label="Mobile navigation">
                 <ul>
                   {navigation.map((item) => {
-                    const active = activeHash === item.hash;
+                    const active =
+                      activeHash === item.hash ||
+                      (item.hash === "#work" &&
+                        (pathname === "/work" || pathname.startsWith("/projects/")));
 
                     return (
-                      <li key={item.hash} className="border-b border-white/8">
+                      <li key={item.hash} className="border-b border-border">
                         <a
                           href={hrefFor(item.hash)}
                           onClick={() => setOpen(false)}
                           aria-current={active ? "location" : undefined}
                           className={cn(
                             "flex items-center justify-between py-4 text-lg font-semibold transition",
-                            active ? "text-highlight" : "text-white/76 hover:text-white",
+                            active
+                              ? "text-highlight"
+                              : "text-muted-foreground hover:text-foreground",
                           )}
                         >
                           <span>{item.label}</span>
@@ -235,12 +235,12 @@ export function Navbar() {
                   })}
                 </ul>
 
-                <div className="mt-5 rounded-2xl border border-white/10 bg-white/[0.035] p-4">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/42">
+                <div className="mt-5 rounded-2xl border border-border bg-white/[0.035] p-4">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
                     Have a project in mind?
                   </p>
 
-                  <p className="mt-1.5 text-sm leading-6 text-white/68">
+                  <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
                     Tell me what you are building and where you need help.
                   </p>
 
@@ -249,7 +249,7 @@ export function Navbar() {
                     onClick={() => setOpen(false)}
                     className="mt-4 flex items-center justify-center gap-2 rounded-full bg-highlight px-5 py-3 text-sm font-semibold text-ink"
                   >
-                    Start a project
+                    Let’s talk
                     <ArrowUpRight size={16} />
                   </a>
                 </div>

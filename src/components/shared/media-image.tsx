@@ -1,4 +1,5 @@
 import { ImageIcon } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { type ImgHTMLAttributes, type ReactNode, useEffect, useRef, useState } from "react";
 
 type MediaImageProps = Omit<
@@ -17,10 +18,6 @@ type MediaImageProps = Omit<
 };
 
 type ImageState = "loading" | "loaded" | "error";
-
-function classes(...values: Array<string | false | null | undefined>) {
-  return values.filter(Boolean).join(" ");
-}
 
 export function MediaImage({
   src,
@@ -56,7 +53,7 @@ export function MediaImage({
 
   return (
     <div
-      className={classes("relative overflow-hidden", wrapperClassName)}
+      className={cn("relative overflow-hidden", wrapperClassName)}
       aria-busy={state === "loading"}
     >
       {src && state !== "error" ? (
@@ -65,7 +62,7 @@ export function MediaImage({
           ref={imageRef}
           src={src}
           alt={alt}
-          className={classes(
+          className={cn(
             "block h-full w-full transition-opacity duration-300",
             state === "loaded" ? "opacity-100" : "opacity-0",
             imageClassName,
@@ -84,9 +81,7 @@ export function MediaImage({
       {state === "loading" ? (
         <div className="absolute inset-0" aria-hidden="true">
           {loadingFallback ?? (
-            <div
-              className={classes("h-full w-full animate-pulse bg-white/[0.06]", loadingClassName)}
-            />
+            <div className={cn("h-full w-full animate-pulse bg-secondary", loadingClassName)} />
           )}
         </div>
       ) : null}
@@ -95,15 +90,15 @@ export function MediaImage({
         <div
           role="img"
           aria-label={fallbackLabel}
-          className={classes(
-            "absolute inset-0 flex flex-col items-center justify-center gap-2 bg-white/[0.04] px-4 text-center text-white/55",
+          className={cn(
+            "absolute inset-0 flex flex-col items-center justify-center gap-2 bg-card px-4 text-center text-muted-foreground",
             fallbackClassName,
           )}
         >
           {fallback ?? (
             <>
               <ImageIcon aria-hidden="true" size={24} strokeWidth={1.5} />
-              <span className="text-[10px] font-semibold uppercase tracking-[0.14em]">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.14em]">
                 {fallbackLabel}
               </span>
             </>

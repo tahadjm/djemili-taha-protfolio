@@ -278,8 +278,8 @@ export const projects: Project[] = [
     ],
     images: [
       {
-        src: "/images/placholder.svg",
-        url: "/images/placholder.svg",
+        src: "/placholder.svg",
+        url: "/placholder.svg",
         alt: "Forest Adventure project preview",
         order: 1,
       },
@@ -322,8 +322,8 @@ export const projects: Project[] = [
     ],
     images: [
       {
-        src: "/images/placholder.svg",
-        url: "/images/placholder.svg",
+        src: "/placholder.svg",
+        url: "/placholder.svg",
         alt: "Welcoss project preview",
         order: 1,
       },
