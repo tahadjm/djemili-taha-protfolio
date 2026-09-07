@@ -1,4 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Analytics } from "@vercel/analytics/react";
 import {
   Outlet,
   Link,
@@ -110,6 +111,7 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body>
         <MotionConfig reducedMotion="user">{children}</MotionConfig>
+        <Analytics />
         <Scripts />
       </body>
     </html>
