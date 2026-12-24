@@ -6,7 +6,6 @@ import { PillLink } from "@/components/shared/round-link";
 import { getNextProject, getProject } from "@/data/projects";
 import { techStackMeta } from "@/data/tech-meta";
 import { breadcrumbs, pageHead, projectSchema } from "@/lib/seo";
-import { cn } from "@/lib/utils";
 import type { Project } from "@/types";
 import { ProjectImage } from "@/components/shared/project-image";
 
@@ -45,7 +44,6 @@ export const Route = createFileRoute("/projects/$slug")({
 function CaseStudy() {
   const { project, next } = Route.useLoaderData();
   const screens = project.images.slice(1);
-  const [, ...otherLinks] = project.links;
   const facts = [
     ["Role", project.role],
     ["Context", project.context],
@@ -59,6 +57,15 @@ function CaseStudy() {
         <header className="wrap pt-40 sm:pt-52">
           <h1 className="title-xl">{project.title}</h1>
           <p className="title-md mt-8 max-w-3xl text-muted-foreground">{project.description}</p>
+          {project.links.length ? (
+            <div className="mt-10 flex flex-wrap gap-3">
+              {project.links.map((link) => (
+                <PillLink key={link.href} to={link.href}>
+                  {link.label}
+                </PillLink>
+              ))}
+            </div>
+          ) : null}
           <dl className="mt-16 grid gap-x-8 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-4">
             {facts.map(([term, value]) => (
               <div key={term} className="border-t py-5">
@@ -72,16 +79,6 @@ function CaseStudy() {
         <div className="mt-12 sm:mt-20">
           <LaptopShowcase project={project} />
         </div>
-        {project.links.length ? (
-          <div className={cn("wrap mt-6 flex flex-wrap gap-3", !otherLinks.length && "lg:hidden")}>
-            {project.links.map((link, index) => (
-              <PillLink key={link.href} to={link.href} className={index ? undefined : "lg:hidden"}>
-                {link.label}
-              </PillLink>
-            ))}
-          </div>
-        ) : null}
-
         <div className="wrap section grid gap-14 lg:grid-cols-2 lg:gap-20">
           {[
             ["The problem", project.problem],
