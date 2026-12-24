@@ -35,7 +35,7 @@ export function RoundLink({ to, children, className }: Props) {
       <SmartLink
         to={to}
         className={cn(
-          "fill grid size-36 place-items-center rounded-full bg-marigold p-4 text-center text-base text-ink sm:size-44",
+          "fill grid size-36 place-items-center rounded-full bg-brand p-4 text-center text-base text-ink sm:size-44",
           className,
         )}
       >

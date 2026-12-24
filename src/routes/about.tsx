@@ -46,15 +46,15 @@ function AboutPage() {
 
       <section className="pt-16 sm:pt-24">
         <div className="wrap grid gap-12 lg:grid-cols-12">
-          <div className="self-end overflow-hidden bg-marigold pt-12 lg:col-span-6">
+          <div className="self-end overflow-hidden bg-brand pt-12 lg:col-span-6">
             <img
-              src="/images/portrait-cutout.webp"
-              srcSet="/images/portrait-cutout-640.webp 640w, /images/portrait-cutout-1000.webp 1000w, /images/portrait-cutout.webp 1423w"
-              sizes="(min-width: 1024px) 45vw, 90vw"
+              src="/images/taha-djemili-cutout.webp"
+              srcSet="/images/taha-djemili-cutout-640.webp 640w, /images/taha-djemili-cutout.webp 1120w"
+              sizes="(min-width: 1024px) 34vw, 74vw"
               alt="Portrait of Taha Djemili"
-              width={1423}
-              height={1290}
-              className="mx-auto w-[112%] max-w-none -translate-x-[5.5%]"
+              width={1120}
+              height={1660}
+              className="mx-auto -mb-px w-[80%]"
             />
           </div>
           <div className="lg:col-span-5 lg:col-start-8">

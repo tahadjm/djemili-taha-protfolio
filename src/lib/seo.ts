@@ -72,7 +72,7 @@ export const personSchema: JsonLd = {
   description:
     "Full-stack and mobile engineer in Annaba, Algeria, building web apps, mobile apps and the APIs behind them.",
   url: `${SITE_URL}/`,
-  image: `${SITE_URL}/images/profile.webp`,
+  image: `${SITE_URL}/images/taha-djemili.webp`,
   email: `mailto:${email}`,
   telephone: phone.label,
   sameAs: socials.map((social) => social.href),

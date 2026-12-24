@@ -50,7 +50,6 @@
   --color-brand-foreground: var(--brand-foreground);
   --color-ink: var(--ink);
   --color-paper: var(--paper);
-  --color-marigold: var(--marigold);
   --color-highlight: var(--highlight);
   --color-highlight-foreground: var(--highlight-foreground);
   --font-display: "Host Grotesk Variable", "Helvetica Neue", Arial, sans-serif;
@@ -61,7 +60,6 @@
 
 :root {
   color-scheme: light;
-  --marigold: #f6b31b;
   --ink: #17181a;
   --paper: #f3f2ee;
   --radius: 0.75rem;
@@ -84,11 +82,11 @@
   --border: #d4d2c9;
   --input: #85837b;
   --ring: var(--ink);
-  --brand: var(--marigold);
+  --brand: #a9c0d6; /* Main colour. The icons, share image and theme-color use it too. */
   --brand-foreground: var(--ink);
-  --highlight: var(--marigold);
+  --highlight: var(--brand);
   --highlight-foreground: var(--ink);
-  --chart-1: #f6b31b;
+  --chart-1: #a9c0d6;
   --chart-2: #1f6b4c;
   --chart-3: #6f7fa8;
   --chart-4: #c4472c;
@@ -110,7 +108,7 @@
   --muted-foreground: #a9a79f;
   --border: #3b3c3f;
   --input: #7b7b7d;
-  --ring: var(--marigold);
+  --ring: var(--brand);
   --destructive: #ffb4a8;
   background: var(--ink);
   color: var(--paper);
@@ -131,7 +129,7 @@
     overflow-x: clip;
   }
   ::selection {
-    background: var(--marigold);
+    background: var(--brand);
     color: var(--ink);
   }
   :focus-visible {

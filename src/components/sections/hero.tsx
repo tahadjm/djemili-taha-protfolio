@@ -28,23 +28,20 @@ export function Hero() {
   const drift = useTransform(scrollYProgress, [0, 1], ["0%", motionOk ? "22%" : "0%"]);
 
   return (
-    <section
-      ref={ref}
-      className="relative h-svh min-h-[600px] overflow-hidden bg-marigold text-ink"
-    >
+    <section ref={ref} className="relative h-svh min-h-[600px] overflow-hidden bg-brand text-ink">
       <motion.div style={{ y: drift }} className="hero-rise absolute inset-0">
         <div className="absolute inset-x-0 top-[25%] text-[clamp(7rem,17.5vw,20rem)] leading-none tracking-[-0.055em] sm:top-[42%]">
           <NameMarquee text="Taha Djemili —" />
         </div>
         <img
-          src="/images/portrait-cutout.webp"
-          srcSet="/images/portrait-cutout-640.webp 640w, /images/portrait-cutout-1000.webp 1000w, /images/portrait-cutout.webp 1423w"
-          sizes="(min-width: 640px) 96vh, 135vw"
-          alt="Taha Djemili smiling, holding his BITHACK 2026 certificate and trophy"
-          width={1423}
-          height={1290}
+          src="/images/taha-djemili-cutout.webp"
+          srcSet="/images/taha-djemili-cutout-640.webp 640w, /images/taha-djemili-cutout.webp 1120w"
+          sizes="(min-width: 640px) 58vh, 42vh"
+          alt="Taha Djemili smiling with his arms crossed"
+          width={1120}
+          height={1660}
           fetchPriority="high"
-          className="absolute -bottom-px left-1/2 h-auto w-[135vw] max-w-none -translate-x-1/2 sm:h-[86%] sm:w-auto"
+          className="absolute -bottom-px left-1/2 h-[62%] w-auto max-w-none -translate-x-1/2 sm:h-[86%]"
         />
       </motion.div>
 
@@ -54,7 +51,7 @@ export function Hero() {
           <br />
           Annaba, Algeria
         </span>
-        <span className="grid size-14 place-items-center rounded-full bg-marigold text-ink">
+        <span className="grid size-14 place-items-center rounded-full bg-brand text-ink">
           <Globe />
         </span>
       </p>

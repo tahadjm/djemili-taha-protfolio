@@ -71,7 +71,7 @@ export function Header() {
                 type="button"
                 onClick={openMenu}
                 aria-label="Open menu"
-                className="fill grid size-14 place-items-center rounded-full bg-ink text-paper ring-1 ring-white/20 [--fill-text:var(--ink)] [--fill:var(--marigold)] sm:size-18"
+                className="fill grid size-14 place-items-center rounded-full bg-ink text-paper ring-1 ring-white/20 [--fill-text:var(--ink)] [--fill:var(--brand)] sm:size-18"
               >
                 <Menu size={22} strokeWidth={1.5} />
               </button>
@@ -96,7 +96,7 @@ export function Header() {
                 type="button"
                 onClick={closeMenu}
                 aria-label="Close menu"
-                className="fill grid size-14 place-items-center rounded-full bg-marigold text-ink [--fill-text:var(--ink)] [--fill:var(--paper)]"
+                className="fill grid size-14 place-items-center rounded-full bg-brand text-ink [--fill-text:var(--ink)] [--fill:var(--paper)]"
               >
                 <X size={22} strokeWidth={1.5} />
               </button>
@@ -115,7 +115,7 @@ export function Header() {
                         {link.label}
                       </span>
                       {pathname === link.to ? (
-                        <span className="size-2.5 rounded-full bg-marigold" />
+                        <span className="size-2.5 rounded-full bg-brand" />
                       ) : null}
                     </Link>
                   </li>

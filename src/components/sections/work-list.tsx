@@ -104,7 +104,7 @@ export function WorkList({ projects }: { projects: Project[] }) {
               style={{ x: tagX, y: tagY, translateX: "-50%", translateY: "-50%" }}
               className={cn(
                 "pointer-events-none fixed left-0 top-0 z-30 grid size-20 place-items-center rounded-full",
-                "bg-marigold text-base text-ink",
+                "bg-brand text-base text-ink",
               )}
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}

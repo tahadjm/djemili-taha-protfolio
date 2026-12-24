@@ -47,7 +47,7 @@ export function Experience() {
                   <p className="text-xl leading-snug tracking-[-0.01em] sm:text-2xl">
                     {job.summary}
                   </p>
-                  <ul className="mt-6 list-disc space-y-3 pl-5 text-base leading-relaxed text-muted-foreground marker:text-marigold">
+                  <ul className="mt-6 list-disc space-y-3 pl-5 text-base leading-relaxed text-muted-foreground marker:text-muted-foreground">
                     {job.highlights.map((highlight) => (
                       <li key={highlight}>{highlight}</li>
                     ))}

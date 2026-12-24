@@ -31,7 +31,7 @@ function ContactPage() {
             </div>
             <div className="lg:col-span-4 lg:col-start-9">
               <h2 className="text-xl sm:text-2xl">Prefer to talk?</h2>
-              <div className="mt-6 flex flex-col items-start gap-3 [--fill-text:var(--ink)] [--fill:var(--marigold)]">
+              <div className="mt-6 flex flex-col items-start gap-3 [--fill-text:var(--ink)] [--fill:var(--brand)]">
                 <PillLink to={calendlyThirtyMinUrl}>Book a 30-minute call</PillLink>
                 <PillLink to={`mailto:${email}`}>{email}</PillLink>
                 <PillLink to={phone.href}>{phone.label}</PillLink>

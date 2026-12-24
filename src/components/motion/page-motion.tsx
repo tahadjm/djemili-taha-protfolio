@@ -101,7 +101,7 @@ export function PageMotion({ children }: { children: ReactNode }) {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.4, delay: 0.25 }}
             >
-              <span className="size-3 rounded-full bg-marigold" />
+              <span className="size-3 rounded-full bg-brand" />
               {label}
             </motion.span>
           </motion.div>

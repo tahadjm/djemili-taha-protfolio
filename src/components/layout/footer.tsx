@@ -60,7 +60,7 @@ export function Footer({ children }: { children?: ReactNode }) {
                 </RoundLink>
               </motion.div>
             </div>
-            <div className="mt-28 flex flex-wrap gap-3 [--fill-text:var(--ink)] [--fill:var(--marigold)] sm:mt-14">
+            <div className="mt-28 flex flex-wrap gap-3 [--fill-text:var(--ink)] [--fill:var(--brand)] sm:mt-14">
               <PillLink to={`mailto:${email}`}>{email}</PillLink>
               <PillLink to={phone.href}>{phone.label}</PillLink>
             </div>

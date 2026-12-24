@@ -19,7 +19,8 @@ pnpm build
 - `src/data/`: projects, experience, skills and contact links. Edit these to change content.
 - `src/lib/site.ts`: the public address. Canonical links, the sitemap and robots.txt all use it.
 - `src/lib/seo.ts`: page metadata and structured data.
-- `public/images/portrait-cutout*.webp`: the hero portrait (transparent background, 640, 1000 and 1423px wide).
+- `design/portrait.png`: the original portrait. The cutout, avatar, icons and share image are made from it.
+- `public/images/taha-djemili-cutout*.webp`: the hero portrait (transparent background, 640 and 1120px wide).
 - `public/images/<project>/`: project artwork, 1600x1100, each with an 800px copy ending in `-800.webp`.
 - `page.webp` and `phone-*.webp` in the same folders: screens shown inside the laptop and phones.
 - `public/resume.pdf`: the CV behind every "Download CV" link.

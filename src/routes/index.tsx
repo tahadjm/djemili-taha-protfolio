@@ -5,6 +5,7 @@ import { Experience } from "@/components/sections/experience";
 import { Hero } from "@/components/sections/hero";
 import { ImageStrips } from "@/components/sections/image-strips";
 import { WorkList } from "@/components/sections/work-list";
+import { ProjectImage } from "@/components/shared/project-image";
 import { PillLink, RoundLink } from "@/components/shared/round-link";
 import { featuredProjects, projects } from "@/data/projects";
 import { pageHead, personSchema, websiteSchema } from "@/lib/seo";
@@ -62,12 +63,10 @@ function HomePage() {
       <section className="pb-24 sm:pb-32 lg:pb-40">
         <div className="wrap grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <Reveal>
-            <img
-              src="/images/profile.webp"
-              alt="Taha Djemili at Badji Mokhtar Annaba University with the BITHACK 2026 third place certificate and trophy"
-              width={1200}
-              height={1058}
-              loading="lazy"
+            <ProjectImage
+              src="/images/ubma/cover.webp"
+              alt="UBMA CEIL homepage on a laptop"
+              sizes="(min-width: 1024px) 44vw, 90vw"
               className="w-full"
             />
           </Reveal>

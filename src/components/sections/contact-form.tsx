@@ -36,7 +36,7 @@ const schema = z.object({
 type Values = z.infer<typeof schema>;
 
 const field =
-  "mt-3 w-full rounded-none border-0 border-b border-input bg-transparent pb-4 text-lg text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-marigold aria-[invalid=true]:border-destructive";
+  "mt-3 w-full rounded-none border-0 border-b border-input bg-transparent pb-4 text-lg text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-brand aria-[invalid=true]:border-destructive";
 
 function Field({
   label,
@@ -147,7 +147,7 @@ export function ContactForm() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="fill grid size-40 place-items-center rounded-full bg-marigold text-base text-ink [--fill-text:var(--ink)] [--fill:var(--paper)] disabled:opacity-60"
+            className="fill grid size-40 place-items-center rounded-full bg-brand text-base text-ink [--fill-text:var(--ink)] [--fill:var(--paper)] disabled:opacity-60"
           >
             {isSubmitting ? "Sending" : "Send message"}
           </button>
