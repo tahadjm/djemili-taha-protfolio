@@ -5,14 +5,14 @@ export const experience: ExperienceItem[] = [
     period: "Feb 2026 to now",
     role: "Full-stack software engineer",
     company: "Rihla",
-    type: "Remote",
+    type: "Full-time, remote",
     summary:
-      "I build RihlaPro, the platform Omra and Hajj agencies use to run a season, from the first booking to the flight home.",
+      "I’m a full-time engineer on the team behind RihlaPro, the platform Omra and Hajj agencies use to run a season.",
     highlights: [
-      "Build the core of the product: trips, bookings, room assignment, payments, refunds and supplier costs.",
-      "Built email ingestion that reads incoming visa files, matches them to travellers and asks a manager when unsure.",
-      "Developed passport scanning, booking imports, automatic reminders and the expiry of unpaid bookings.",
-      "Deliver Arabic, French and English interfaces and PDFs, backed by unit, database and browser tests.",
+      "Work with the team on the core of the product: trips, bookings, room assignment, payments, refunds and supplier costs.",
+      "Worked on email ingestion that reads incoming visa files, matches them to travellers and asks a manager when unsure.",
+      "Contributed to passport scanning, booking imports, automatic reminders and the expiry of unpaid bookings.",
+      "Help deliver Arabic, French and English interfaces and PDFs, backed by unit, database and browser tests.",
     ],
     stack: [
       "Next.js",

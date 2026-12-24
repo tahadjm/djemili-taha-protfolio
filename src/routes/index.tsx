@@ -30,7 +30,7 @@ function HomePage() {
       <section className="section">
         <div className="wrap grid gap-12 lg:grid-cols-12">
           <p className="title-md lg:col-span-8 lg:text-[clamp(2rem,3.1vw,2.9rem)]">
-            <RevealWords text="I build products people in Algeria use for real things: running Omra trips, comparing car insurance, and saving good food from the bin." />
+            <RevealWords text="I work on products people in Algeria use for real things: running Omra trips, comparing car insurance, and saving good food from the bin." />
           </p>
           <div className="lg:col-span-3 lg:col-start-10">
             <Reveal delay={0.15}>

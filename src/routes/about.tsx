@@ -64,8 +64,8 @@ function AboutPage() {
             <Reveal className="lead mt-8 space-y-5">
               <p>
                 I work mainly in TypeScript, across web apps, mobile apps and the APIs and databases
-                behind them. Right now I’m building RihlaPro, the platform Omra and travel agencies
-                use to run their season.
+                behind them. Right now I work full time on the team behind RihlaPro, the platform
+                Omra and travel agencies use to run their season.
               </p>
               <p>
                 I enjoy the parts users never see as much as the parts they do: a payment that can’t

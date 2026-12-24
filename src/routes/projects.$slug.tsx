@@ -120,7 +120,7 @@ function CaseStudy() {
 
         <div className={screens.length ? "wrap section" : "wrap pb-24 sm:pb-32 lg:pb-40"}>
           <div className="grid gap-10 lg:grid-cols-12">
-            <h2 className="title-lg lg:col-span-4">What I did</h2>
+            <h2 className="title-lg lg:col-span-4">What I worked on</h2>
             <ul className="border-t lg:col-span-8">
               {project.contributions.map((item) => (
                 <li key={item} className="border-b py-6 text-xl leading-snug">

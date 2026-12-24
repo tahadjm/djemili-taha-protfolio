@@ -9,7 +9,7 @@ export const projects: Project[] = [
     description:
       "The workspace Omra, Hajj and travel agencies use to run a season: trips, bookings, passports, payments and partner agencies.",
     role: "Full-stack software engineer",
-    context: "Product team",
+    context: "Full-time, part of the Rihla team",
     period: "Feb 2026 to now",
     year: "2026",
     tech: [
