@@ -52,7 +52,9 @@ export function Experience() {
                       <li key={highlight}>{highlight}</li>
                     ))}
                   </ul>
-                  <p className="mt-6 text-base">{job.stack.join(", ")}</p>
+                  {job.stack.length ? (
+                    <p className="mt-6 text-base">{job.stack.join(", ")}</p>
+                  ) : null}
                 </div>
               </div>
             </details>

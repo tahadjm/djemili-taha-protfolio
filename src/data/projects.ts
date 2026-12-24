@@ -12,50 +12,26 @@ export const projects: Project[] = [
     context: "Full-time, part of the Rihla team",
     period: "Feb 2026 to now",
     year: "2026",
-    tech: [
-      TechStack.NextJS,
-      TechStack.TypeScript,
-      TechStack.PostgreSQL,
-      TechStack.DrizzleORM,
-      TechStack.BetterAuth,
-      TechStack.TriggerDev,
-      TechStack.Playwright,
-    ],
+    tech: [],
     color: "#1f6b4c",
     problem:
       "Agencies run a whole Omra season on phone calls, WhatsApp and spreadsheets. Passport details are typed by hand, two agents can sell the same room, and nobody shares the same picture of a booking.",
     solution:
-      "One multi-organization platform covers the season from passport scan to voucher. Capacity is shared between selling agencies, payments and refunds live next to the booking, and every screen works in Arabic, French and English.",
+      "One shared platform for the whole season, where an agency and its partners work from the same information in Arabic, French and English.",
     contributions: [
-      "Trips and bookings: flights, hotels, capacity, holds, approvals and cancellations",
-      "Email ingestion: visa files that arrive by email are read and matched to the right traveller",
-      "Passport scanning with photo cropping, and imports that turn a rooming list into bookings",
-      "Room assignment for Mecca and Medina hotels, including family rooms and guides",
-      "Payments, refunds, cancellation fees, supplier costs and profit per trip",
-      "Background jobs for payment reminders, expiring holds and unpaid bookings",
-      "Vouchers, invoices and airline manifests as PDFs, including right-to-left Arabic",
-      "Unit, database and browser tests with Vitest and Playwright",
+      "Trips and bookings",
+      "Traveller documents and rooming",
+      "Payments and invoices",
+      "Arabic, French and English interfaces",
     ],
     engineering: [
       {
-        title: "Software suggests, people decide",
-        body: "Ingestion reads each visa file, spots duplicates and looks for the matching passenger. When the match isn't certain, it waits for a manager instead of guessing.",
-      },
-      {
-        title: "A held seat has a deadline",
-        body: "A hold takes a seat from everyone else, so it expires. The job checks the booking again under a lock before releasing it, so a payment made at the last second still counts.",
-      },
-      {
         title: "Many agencies, one system",
-        body: "Each organization has its own workspace and roles, while partner agencies can sell from the same trip and see the same status.",
-      },
-      {
-        title: "Validation before money moves",
-        body: "Bookings, payments and refunds go through stricter checks, so mistakes surface in the form instead of in the accounts.",
+        body: "Each agency has its own space, and partners can still work together on the same trip.",
       },
       {
         title: "Three languages, two directions",
-        body: "Arabic, French and English share one set of components, with layouts that flip correctly for right-to-left reading.",
+        body: "Arabic, French and English get the same care, with layouts that read correctly from right to left.",
       },
     ],
     images: [

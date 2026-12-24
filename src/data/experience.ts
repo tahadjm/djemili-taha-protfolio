@@ -9,20 +9,10 @@ export const experience: ExperienceItem[] = [
     summary:
       "I’m a full-time engineer on the team behind RihlaPro, the platform Omra and Hajj agencies use to run a season.",
     highlights: [
-      "Work with the team on the core of the product: trips, bookings, room assignment, payments, refunds and supplier costs.",
-      "Worked on email ingestion that reads incoming visa files, matches them to travellers and asks a manager when unsure.",
-      "Contributed to passport scanning, booking imports, automatic reminders and the expiry of unpaid bookings.",
-      "Help deliver Arabic, French and English interfaces and PDFs, backed by unit, database and browser tests.",
+      "Work with the team on trips, bookings, traveller documents and payments.",
+      "Help make the product work equally well in Arabic, French and English.",
     ],
-    stack: [
-      "Next.js",
-      "TypeScript",
-      "PostgreSQL",
-      "Drizzle ORM",
-      "Better Auth",
-      "Trigger.dev",
-      "Playwright",
-    ],
+    stack: [],
     projectSlug: "rihla-pro",
   },
   {

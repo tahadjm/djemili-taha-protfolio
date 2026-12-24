@@ -52,6 +52,7 @@ export interface Project {
   context: string;
   period: string;
   year: string;
+  /** Leave empty to hide "Built with" on the project page. */
   tech: TechStack[];
   /** Backdrop colour, matched to the cover artwork. */
   color: string;
@@ -74,6 +75,7 @@ export interface ExperienceItem {
   type: string;
   summary: string;
   highlights: string[];
+  /** Leave empty to hide the stack line. */
   stack: string[];
   projectSlug?: string;
 }

@@ -50,7 +50,7 @@ function CaseStudy() {
     ["Context", project.context],
     ["When", project.period],
     ["Built with", project.tech.map((tech) => techStackMeta[tech].label).join(", ")],
-  ];
+  ].filter(([, value]) => value);
 
   return (
     <SiteLayout>
