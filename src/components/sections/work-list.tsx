@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { AnimatePresence, motion, useInView, useSpring } from "motion/react";
-import { useRef, useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/types";
 import { ProjectImage } from "@/components/shared/project-image";
@@ -20,34 +20,62 @@ export function WorkList({ projects }: { projects: Project[] }) {
   const tagX = useSpring(0, followFast);
   const tagY = useSpring(0, followFast);
 
-  function move(event: PointerEvent) {
-    if (event.pointerType !== "mouse") return;
-    for (const [value, next] of [
-      [x, event.clientX],
-      [y, event.clientY],
-      [tagX, event.clientX],
-      [tagY, event.clientY],
-    ] as const) {
-      if (open) value.set(next);
-      else value.jump(next);
+  // Scrolling moves rows under a still cursor without a mouse event, so check on scroll too.
+  useEffect(() => {
+    let mouse: { x: number; y: number } | null = null;
+    let shown = false;
+
+    function update() {
+      const target = mouse && document.elementFromPoint(mouse.x, mouse.y);
+      const row = target?.closest<HTMLElement>("[data-row]");
+      if (!mouse || !row || !ref.current?.contains(row)) {
+        shown = false;
+        setOpen(false);
+        return;
+      }
+      for (const [value, next] of [
+        [x, mouse.x],
+        [y, mouse.y],
+        [tagX, mouse.x],
+        [tagY, mouse.y],
+      ] as const) {
+        if (shown) value.set(next);
+        else value.jump(next);
+      }
+      shown = true;
+      setActive(Number(row.dataset.row));
+      setOpen(true);
     }
-    setOpen(true);
-  }
+    function track(event: PointerEvent) {
+      mouse = event.pointerType === "mouse" ? { x: event.clientX, y: event.clientY } : null;
+      update();
+    }
+    function leave() {
+      mouse = null;
+      update();
+    }
+
+    const root = document.documentElement;
+    window.addEventListener("pointermove", track, { passive: true });
+    window.addEventListener("pointerover", track, { passive: true });
+    window.addEventListener("scroll", update, { passive: true });
+    root.addEventListener("pointerleave", leave);
+    return () => {
+      window.removeEventListener("pointermove", track);
+      window.removeEventListener("pointerover", track);
+      window.removeEventListener("scroll", update);
+      root.removeEventListener("pointerleave", leave);
+    };
+  }, [x, y, tagX, tagY]);
 
   return (
     <>
-      <ul
-        ref={ref}
-        onPointerMove={move}
-        onPointerLeave={() => setOpen(false)}
-        className="group/list lg:border-t"
-      >
+      <ul ref={ref} className="group/list lg:border-t">
         {projects.map((project, index) => (
-          <li key={project.slug} className="mb-14 last:mb-0 lg:mb-0 lg:border-b">
+          <li key={project.slug} data-row={index} className="mb-14 last:mb-0 lg:mb-0 lg:border-b">
             <Link
               to="/projects/$slug"
               params={{ slug: project.slug }}
-              onPointerEnter={() => setActive(index)}
               className="group block transition-opacity duration-300 lg:flex lg:items-center lg:justify-between lg:gap-10 lg:py-11 lg:group-hover/list:opacity-35 lg:hover:!opacity-100"
             >
               <ProjectImage
