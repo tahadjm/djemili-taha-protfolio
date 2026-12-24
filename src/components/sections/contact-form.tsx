@@ -24,7 +24,7 @@ const schema = z.object({
     .max(80, "Keep this under 80 characters."),
   email: z.string().trim().email("Please enter a valid email address.").max(160),
   company: z.string().trim().max(120, "Keep this under 120 characters."),
-  type: z.enum(projectTypes, { errorMap: () => ({ message: "Please choose one." }) }),
+  type: z.enum(projectTypes, { error: "Please choose one." }),
   message: z
     .string()
     .trim()
