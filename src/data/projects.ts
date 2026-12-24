@@ -1,14 +1,74 @@
 import { TechStack, type Project } from "@/types";
 
+/** Ordered by relevance. The first five appear on the homepage. */
 export const projects: Project[] = [
   {
-    slug: "cap-compare",
-    number: "01",
-    title: "Cap Compare",
-    category: "InsurTech · Web & Mobile",
+    slug: "rihla-pro",
+    title: "RihlaPro",
+    category: "Travel operations, SaaS",
     description:
-      "An automobile insurance comparison platform spanning web, mobile, admin, and backend — quotations, pricing rules, and secure documents.",
-    role: "Full-Stack Software Engineer (Freelance)",
+      "The workspace Omra, Hajj and travel agencies use to run a season: trips, bookings, passports, payments and partner agencies.",
+    role: "Full-stack software engineer",
+    context: "Product team",
+    period: "Feb 2026 to now",
+    year: "2026",
+    tech: [
+      TechStack.NextJS,
+      TechStack.TypeScript,
+      TechStack.PostgreSQL,
+      TechStack.DrizzleORM,
+      TechStack.BetterAuth,
+    ],
+    color: "#1f6b4c",
+    problem:
+      "Agencies run a whole Omra season on phone calls, WhatsApp and spreadsheets. Passport details are typed by hand, two agents can sell the same room, and nobody shares the same picture of a booking.",
+    solution:
+      "One multi-organization platform covers the season from passport scan to voucher. Capacity is shared between selling agencies, payments and refunds live next to the booking, and every screen works in Arabic, French and English.",
+    contributions: [
+      "Role-based workflows for agents, managers, administrators and outside partners",
+      "Booking, payment, refund, customer and document flows with stricter validation",
+      "Multilingual interfaces, including right-to-left Arabic",
+      "Secure file handling, PDF generation, automated tests and performance work",
+    ],
+    engineering: [
+      {
+        title: "Many agencies, one system",
+        body: "Each organization has its own workspace and roles, while partner agencies can sell from the same trip and see the same status.",
+      },
+      {
+        title: "Validation before money moves",
+        body: "Bookings, payments and refunds go through stricter checks, so mistakes surface in the form instead of in the accounts.",
+      },
+      {
+        title: "Three languages, two directions",
+        body: "Arabic, French and English share one set of components, with layouts that flip correctly for right-to-left reading.",
+      },
+    ],
+    images: [
+      {
+        src: "/images/rihla-pro/cover.webp",
+        alt: "RihlaPro homepage with the headline Run your Omra season without the chaos",
+      },
+      {
+        src: "/images/rihla-pro/arabic.webp",
+        alt: "RihlaPro homepage in Arabic, laid out right to left",
+      },
+      {
+        src: "/images/rihla-pro/modules.webp",
+        alt: "RihlaPro modules, including passport scanning, vouchers and analytics",
+      },
+    ],
+    links: [{ label: "Visit RihlaPro", href: "https://www.rihlapro.com/en" }],
+  },
+  {
+    slug: "cap-compare",
+    title: "Cap Go Compare",
+    category: "Insurance, web and mobile",
+    description:
+      "Compare car insurance offers from six companies in Algeria and get a quote in minutes.",
+    role: "Full-stack software engineer",
+    context: "Freelance",
+    period: "Feb 2026 to Jul 2026",
     year: "2026",
     tech: [
       TechStack.NestJS,
@@ -18,157 +78,107 @@ export const projects: Project[] = [
       TechStack.ReactNative,
       TechStack.Docker,
     ],
-    featured: true,
-    overview:
-      "An end-to-end automobile insurance comparison stack — simulations, offers, onboarding, documents, and admin — across web and mobile.",
+    color: "#f47a1c",
     problem:
-      "Insurance shopping is opaque: pricing rules are hidden, providers are inconsistent, and document handling is manual and error-prone.",
+      "Comparing car insurance in Algeria means contacting insurers one by one, then trying to line up different prices and guarantees.",
     solution:
-      "A unified platform where users simulate, compare, and apply, while admins manage providers, pricing rules, and applications in one back office.",
-    responsibilities: [
-      "NestJS APIs for auth, quotations, pricing, providers, and documents",
-      "Next.js and React Native apps for simulation, comparison, and tracking",
-      "Pricing logic and administrative workflows",
-      "Automated testing and Linux deployments with Docker, Nginx, PM2",
+      "Drivers describe their vehicle once and see the available offers side by side. Behind it, the team manages providers, pricing rules, applications and documents from a back office.",
+    contributions: [
+      "Quotation journeys on the web with Next.js and on mobile with React Native",
+      "NestJS services for pricing, quotations, providers, applications and documents",
+      "Pricing validation and back-office workflows",
+      "Automated tests and Linux deployments with Docker, Nginx and PM2",
+    ],
+    engineering: [
+      {
+        title: "Pricing rules per provider",
+        body: "Every insurer calculates differently. Rules are kept separate for each provider and return results in one comparable format.",
+      },
+      {
+        title: "One API, three clients",
+        body: "The website, mobile app and back office all use the same NestJS services, so a quote means the same thing everywhere.",
+      },
     ],
     images: [
       {
         src: "/images/cap-compare/cover.webp",
-        url: "/images/cap-compare/cover.webp",
-        alt: "Cap Compare project preview",
-        order: 1,
-      },
-    ],
-    engineering: [
-      {
-        title: "Pricing engine",
-        body: "Configurable pricing rules per provider with deterministic quotation output and full audit trail.",
+        alt: "Cap Go Compare homepage showing insurance offers compared side by side",
       },
       {
-        title: "Secure documents",
-        body: "Encrypted upload and access flow for driver licenses, registrations, and application attachments.",
+        src: "/images/cap-compare/steps.webp",
+        alt: "The three steps to compare insurance offers on Cap Go Compare",
       },
       {
-        title: "Cross-platform clients",
-        body: "Shared contracts between Next.js web and React Native mobile app for consistent behavior.",
+        src: "/images/cap-compare/contact.webp",
+        alt: "Contact form on the Cap Go Compare website",
       },
     ],
-    architecture:
-      "NestJS · Prisma · PostgreSQL · Next.js · React Native · Docker · Nginx · PM2 on Linux.",
-    results: [
-      { label: "Surfaces", value: "Web · Mobile · Admin" },
-      { label: "Delivery", value: "Freelance" },
-    ],
+    links: [{ label: "Visit Cap Go Compare", href: "https://capgocompare.com" }],
   },
   {
     slug: "repasgo",
-    number: "02",
     title: "RepasGo",
-    category: "Food & Restaurants · Platform",
+    category: "Anti-waste food, mobile and web",
     description:
-      "A food promotion and restaurant management platform linking customers, restaurants, and admins across mobile and web.",
-    role: "Full-Stack Software Engineer",
+      "An app for reserving surplus meals from nearby restaurants in Algeria at a reduced price.",
+    role: "Full-stack software engineer",
+    context: "Product team",
+    period: "Jun 2026 to Sep 2026",
     year: "2026",
     tech: [
+      TechStack.ReactNative,
+      TechStack.Expo,
       TechStack.NestJS,
       TechStack.DrizzleORM,
       TechStack.PostgreSQL,
-      TechStack.ReactNative,
-      TechStack.Expo,
       TechStack.Docker,
     ],
-    featured: true,
-    overview:
-      "Customer and restaurant mobile apps, an admin interface, and a NestJS backend with orders, promotions, rewards, wallets, and commissions.",
+    color: "#cfe3d0",
     problem:
-      "Restaurants need a lightweight way to promote offers and manage orders without gluing five different tools together.",
+      "Restaurants and food shops end the day with good food they can't sell, while people nearby would gladly buy it for less.",
     solution:
-      "One platform covering auth, catalog, promotions, orders, rewards, wallets, and commissions — with production-grade infrastructure.",
-    responsibilities: [
-      "NestJS APIs for auth, restaurants, products, promotions, orders, rewards, wallets, commissions",
-      "Customer & restaurant React Native apps with Expo",
-      "Admin dashboard with React, Vite, TypeScript",
-      "Production infra: Docker, Linux, Nginx, PM2, SSL, migrations, push",
+      "Customers find packs on a map, reserve in the app, then show a code and pay in cash at pickup. Restaurants publish packs and follow reservations in a separate app of their own.",
+    contributions: [
+      "Customer and restaurant apps in React Native and Expo",
+      "NestJS and PostgreSQL APIs for menus, promotions, orders, rewards, wallets and commissions",
+      "Administration interfaces in React",
+      "Releases and infrastructure: Docker, Nginx, PM2, SSL, migrations and push notifications",
+    ],
+    engineering: [
+      {
+        title: "Two apps, two jobs",
+        body: "Customers browse and reserve. Restaurants publish and hand over. Separate apps keep both simple while sharing one backend.",
+      },
+      {
+        title: "Made for cash at pickup",
+        body: "The reservation code connects an order in the app to a payment made in person, so no card is needed.",
+      },
     ],
     images: [
       {
         src: "/images/repasgo/cover.webp",
-        url: "/images/repasgo/cover.webp",
-        alt: "RepasGo project preview",
-        order: 1,
+        alt: "Three RepasGo app screens: nearby map, offer details and confirmed reservation",
       },
-    ],
-    engineering: [
+      { src: "/images/repasgo/website.webp", alt: "RepasGo website homepage" },
       {
-        title: "Wallets & commissions",
-        body: "Money movement between customers, restaurants, and the platform with auditable transactions.",
-      },
-      {
-        title: "Push & media",
-        body: "Reliable push notifications and media upload pipeline for menus, promotions, and receipts.",
+        src: "/images/repasgo/partners.webp",
+        alt: "RepasGo website page for restaurants and food shops",
       },
     ],
-    architecture:
-      "NestJS · Drizzle ORM · PostgreSQL · React Native + Expo · React + Vite admin · Docker · Nginx · PM2 · SSL.",
-    results: [
-      { label: "Apps", value: "3" },
-      { label: "Status", value: "Live" },
-    ],
-  },
-  {
-    slug: "ecotil",
-    number: "03",
-    title: "Ecotil",
-    category: "Business Website · Digital Product",
-    description:
-      "A polished product website for Ecotil — clear positioning, responsive sections, and a clean marketing experience for web visitors.",
-    role: "Frontend Software Engineer",
-    year: "2026",
-    tech: [TechStack.NextJS, TechStack.React, TechStack.TypeScript],
-    overview:
-      "Ecotil is a public-facing product website focused on presenting the brand, product value, and key information through a clean responsive interface.",
-    problem:
-      "The product needed a professional web presence that explains the offer quickly, builds trust, and works well across desktop and mobile.",
-    solution:
-      "A focused landing experience with structured sections, responsive layouts, clear calls to action, and a polished visual direction.",
-    responsibilities: [
-      "Built responsive landing page sections",
-      "Implemented clean UI components and page structure",
-      "Optimized the experience for desktop and mobile visitors",
-      "Prepared the project for deployment on Vercel",
-    ],
-    images: [
-      {
-        src: "/images/ecotil/cover.webp",
-        url: "/images/ecotil/cover.webp",
-        alt: "Ecotil project preview",
-        order: 1,
-      },
-    ],
-    engineering: [
-      {
-        title: "Responsive marketing UI",
-        body: "Reusable sections and responsive layouts keep the website clear, polished, and easy to scan on every device.",
-      },
-      {
-        title: "Product positioning",
-        body: "Structured content blocks make the offer easier to understand and guide visitors toward the next action.",
-      },
-    ],
-    architecture: "Next.js · React · TypeScript · Vercel.",
-    results: [
-      { label: "Website", value: "Live" },
-      { label: "Scope", value: "Landing page" },
+    links: [
+      { label: "Visit RepasGo", href: "https://repasgo.com" },
+      { label: "App Store", href: "https://apps.apple.com/dz/app/repasgo/id6792565662" },
     ],
   },
   {
     slug: "ubma-ceil",
-    number: "04",
     title: "UBMA CEIL",
-    category: "EdTech · Web Platform",
+    category: "Education platform",
     description:
-      "A language training management platform — formations, enrollments, attendance, scheduling, payments, and certificates.",
-    role: "Full-Stack Software Engineer",
+      "A platform for a university language centre, from enrolment to verified certificate. 3rd place at BITHACK 2026.",
+    role: "Full-stack developer",
+    context: "Academic project",
+    period: "Apr 2026 to now",
     year: "2026",
     tech: [
       TechStack.NextJS,
@@ -177,42 +187,74 @@ export const projects: Project[] = [
       TechStack.DrizzleORM,
       TechStack.TypeScript,
     ],
-    overview:
-      "A single system to run a language institute end-to-end — from enrollment to certificate delivery.",
+    color: "#6f7fa8",
     problem:
-      "Formations, enrollments, attendance, scheduling, and payments were spread across disconnected tools.",
+      "Courses, enrolments, attendance, schedules and payments were spread across tools that didn't talk to each other.",
     solution:
-      "A Next.js + NestJS platform with role-based access, Chargily Pay, email notifications, and E2E tests.",
-    responsibilities: [
-      "Formations, enrollments, attendance, scheduling, certificates",
-      "Chargily Pay integration and email notifications",
-      "Role-based access and end-to-end tests",
+      "Administrators, teachers and learners share one system. A learner can enrol, pay online, follow sessions and receive a certificate that anyone can verify.",
+    contributions: [
+      "Courses, enrolments, scheduling, attendance and certificates",
+      "Online payments through Chargily Pay, with email notifications",
+      "Permissions for administrators, teachers and learners",
+      "Automated tests across the main journeys",
+    ],
+    engineering: [
+      {
+        title: "Built around the learner's path",
+        body: "Enrolment, payment, attendance and certification are steps of one record, so nothing has to be copied between tools.",
+      },
+      {
+        title: "Certificates you can check",
+        body: "Certificates can be verified online instead of relying on a scan or a phone call.",
+      },
     ],
     images: [
       {
         src: "/images/ubma/cover.webp",
-        url: "/images/ubma/cover.webp",
-        alt: "UBMA CEIL project preview",
-        order: 1,
+        alt: "UBMA CEIL homepage with language courses and enrolment",
       },
+    ],
+    links: [],
+  },
+  {
+    slug: "ecotil",
+    title: "Ecotil",
+    category: "Company website",
+    description:
+      "A multilingual website for an Algerian aquaculture company developing a red tilapia hatchery.",
+    role: "Frontend software engineer",
+    context: "Client website",
+    period: "2026",
+    year: "2026",
+    tech: [TechStack.NextJS, TechStack.React, TechStack.TypeScript],
+    color: "#6fb3c4",
+    problem:
+      "Eco Til needed to explain a technical activity, and its partnership between Algeria and Indonesia, to partners who are not aquaculture specialists.",
+    solution:
+      "A focused website walks through the expertise, services and process in plain steps, with a clear way to start a technical discussion.",
+    contributions: [
+      "Responsive page sections and reusable interface components",
+      "Translated content and routing",
+      "Page structure that leads visitors towards a conversation",
     ],
     engineering: [
       {
-        title: "Payments & certificates",
-        body: "Chargily Pay integration paired with automated certificate delivery closes the enrollment loop.",
+        title: "Content kept apart from code",
+        body: "All text lives in translation files, so the company can change wording or add a language without touching the layout.",
       },
     ],
-    architecture: "Next.js · NestJS · PostgreSQL · Drizzle ORM · TypeScript · Chargily Pay.",
-    results: [{ label: "Scope", value: "End-to-end" }],
+    images: [{ src: "/images/ecotil/cover.webp", alt: "Ecotil website homepage" }],
+    links: [],
   },
   {
     slug: "capfun",
-    number: "05",
     title: "CapFun Seraidi",
-    category: "Leisure · Booking",
+    category: "Leisure booking",
     description:
-      "An adventure park booking platform — scheduling, availability, reservations, admin tools, and Chargily Pay.",
-    role: "Full-Stack Software Engineer",
+      "A reservation system for an adventure park in Seraïdi, with schedules, availability and online payment.",
+    role: "Full-stack developer",
+    context: "Project",
+    period: "Aug 2025 to Sep 2025",
     year: "2025",
     tech: [
       TechStack.NextJS,
@@ -221,42 +263,34 @@ export const projects: Project[] = [
       TechStack.PostgreSQL,
       TechStack.TypeScript,
     ],
-    overview:
-      "A booking platform for an adventure park with scheduling, availability, reservations, and full admin control.",
+    color: "#c4472c",
     problem:
-      "Park operators need a booking system that respects capacity and stays consistent under real reservation load.",
+      "Quad rides, paragliding and diving each have their own schedule and capacity, which is hard to manage by phone.",
     solution:
-      "A Next.js + NestJS platform with availability, scheduling, admin tools, and Chargily Pay for payments.",
-    responsibilities: [
-      "Scheduling and availability",
-      "Reservations and admin tools",
+      "Visitors pick an activity and an available slot, then pay online. Staff manage schedules and reservations from an administration area.",
+    contributions: [
+      "Activity schedules and availability",
+      "Reservations and administration tools",
       "Chargily Pay integration",
-    ],
-    images: [
-      {
-        src: "/images/capfun/cover.webp",
-        url: "/images/capfun/cover.webp",
-        alt: "CapFun Seraidi project preview",
-        order: 1,
-      },
     ],
     engineering: [
       {
-        title: "Availability model",
-        body: "A capacity-aware scheduling model that keeps reservations consistent across concurrent bookings.",
+        title: "Availability first",
+        body: "Schedules and capacity decide what can be booked, so visitors only see slots that are really open.",
       },
     ],
-    architecture: "Next.js · NestJS · Prisma · PostgreSQL · Chargily Pay.",
-    results: [{ label: "Bookings", value: "Live" }],
+    images: [{ src: "/images/capfun/cover.webp", alt: "CapFun Seraidi booking website homepage" }],
+    links: [],
   },
   {
     slug: "forest-adventure",
-    number: "06",
     title: "Forest Adventure",
-    category: "Tourism · Multi-Park Booking",
+    category: "Multi-park booking",
     description:
-      "A multi-park booking platform with configurable activities, pricing, schedules, and availability.",
-    role: "Full-Stack Software Engineer",
+      "One booking application for several adventure parks, each with its own activities, rates and schedules.",
+    role: "Full-stack developer",
+    context: "Project",
+    period: "2023",
     year: "2023",
     tech: [
       TechStack.NextJS,
@@ -265,42 +299,34 @@ export const projects: Project[] = [
       TechStack.Prisma,
       TechStack.TypeScript,
     ],
-    overview:
-      "One platform for multiple adventure parks — configurable activities, pricing, and schedules from a single admin.",
+    color: "#24382b",
     problem:
-      "Each park had different activities, prices, and schedules with no shared operational tooling.",
+      "Every park had different activities, prices and opening times, with no shared way to manage them.",
     solution:
-      "A configurable multi-park booking core with customer and admin workflows on a single Next.js + NestJS stack.",
-    responsibilities: [
-      "Customer booking workflows",
-      "Admin configuration for activities and pricing",
-      "Schedules and availability",
-    ],
-    images: [
-      {
-        src: "/placholder.svg",
-        url: "/placholder.svg",
-        alt: "Forest Adventure project preview",
-        order: 1,
-      },
+      "A single application where each park sets up its own activities, rates and schedules, and customers book through the same simple flow.",
+    contributions: [
+      "Customer booking workflow",
+      "Administration for activities, rates and schedules",
+      "Availability across several parks",
     ],
     engineering: [
       {
-        title: "Configurable core",
-        body: "One booking core drives all parks; per-park settings control activities, pricing, and schedules.",
+        title: "Settings instead of copies",
+        body: "Parks differ by configuration, not by code, so one booking flow serves all of them.",
       },
     ],
-    architecture: "Next.js · NestJS · PostgreSQL · Prisma · TypeScript.",
-    results: [{ label: "Parks", value: "Multi" }],
+    images: [{ src: "/images/forest-adventure/cover.webp", alt: "Forest Adventure title card" }],
+    links: [],
   },
   {
     slug: "welcoss",
-    number: "07",
     title: "Welcoss",
-    category: "Fleet Management · SaaS",
+    category: "Fleet management",
     description:
-      "A fleet management platform for vehicles, users, forms, and operational data — end-to-end typed with tRPC.",
-    role: "Full-Stack Software Engineer",
+      "A fleet management platform for keeping vehicles, users, forms and operational records in one place.",
+    role: "Full-stack software engineer",
+    context: "Product team",
+    period: "Dec 2025 to Apr 2026",
     year: "2026",
     tech: [
       TechStack.NextJS,
@@ -309,38 +335,28 @@ export const projects: Project[] = [
       TechStack.TypeScript,
       TechStack.PostgreSQL,
     ],
-    overview:
-      "A typed full-stack fleet platform where every workflow — from vehicles to forms — is a first-class, reusable building block.",
+    color: "#b9c4dc",
     problem:
-      "Fleet operations sprawl across spreadsheets and ad-hoc tools, with weak validation and no shared data model.",
+      "Fleet teams deal with many kinds of records, and each one needs its own forms, checks and history.",
     solution:
-      "A typed Next.js + tRPC app with reusable components and validated workflows for vehicles, users, and operational data.",
-    responsibilities: [
-      "Reusable components and full-stack workflows",
-      "Database design and validation",
-      "tRPC procedures, debugging, and product improvements",
-    ],
-    images: [
-      {
-        src: "/placholder.svg",
-        url: "/placholder.svg",
-        alt: "Welcoss project preview",
-        order: 1,
-      },
+      "Reusable building blocks for forms and records, with types shared from the database to the screen.",
+    contributions: [
+      "Reusable components for vehicles, users, forms and records",
+      "Full-stack workflows with tRPC and Prisma",
+      "API validation and debugging",
     ],
     engineering: [
       {
-        title: "End-to-end types",
-        body: "tRPC + Prisma give a single source of truth from database to client with zero hand-written glue.",
+        title: "Types from end to end",
+        body: "With tRPC and Prisma, a change in the data model shows up as a type error in the interface before it reaches a user.",
       },
     ],
-    architecture: "Next.js · tRPC · Prisma · PostgreSQL · TypeScript.",
-    results: [{ label: "Type-safety", value: "End-to-end" }],
+    images: [{ src: "/images/welcoss/cover.webp", alt: "Welcoss title card" }],
+    links: [],
   },
 ];
 
+export const featuredProjects = projects.slice(0, 5);
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
-export const getNextProject = (slug: string) => {
-  const i = projects.findIndex((p) => p.slug === slug);
-  return projects[(i + 1) % projects.length];
-};
+export const getNextProject = (slug: string) =>
+  projects[(projects.findIndex((p) => p.slug === slug) + 1) % projects.length];

@@ -1,14 +1,3 @@
-export type ProjectSlug =
-  | "rihla"
-  | "cap-compare"
-  | "repasgo"
-  | "welcoss"
-  | "gentina"
-  | "ubma-ceil"
-  | "capfun"
-  | "forest-adventure"
-  | string;
-
 /** Every technology referenced by a project or the tech-stack section. Add a member here + a matching entry in `techStackMeta` (src/data/tech-meta.ts) to extend. */
 export enum TechStack {
   TypeScript = "typescript",
@@ -37,58 +26,45 @@ export enum TechStack {
   DjangoREST = "django-rest",
 }
 
-export interface Project {
-  slug: ProjectSlug;
-  number: string;
-  title: string;
-  category: string;
-  description: string;
-  role: string;
-  year: string;
-  tech: TechStack[];
-  featured?: boolean;
-  overview: string;
-  problem: string;
-  solution: string;
-  responsibilities: string[];
-  images: [ProjectImage, ...ProjectImage[]];
-  engineering: { title: string; body: string }[];
-  architecture: string;
-  results: { label: string; value: string }[];
-}
-
 export interface ProjectImage {
   src: string;
-  url: string;
   alt: string;
-  order: number;
 }
 
-export interface Service {
-  id: string;
-  number: string;
+export interface Project {
+  slug: string;
   title: string;
+  category: string;
+  /** One plain sentence: what it is and who it is for. */
   description: string;
-  capabilities: string[];
+  role: string;
+  context: string;
+  period: string;
+  year: string;
+  tech: TechStack[];
+  /** Backdrop colour, matched to the cover artwork. */
+  color: string;
+  problem: string;
+  solution: string;
+  contributions: string[];
+  engineering: { title: string; body: string }[];
+  images: [ProjectImage, ...ProjectImage[]];
+  links: { label: string; href: string }[];
 }
 
 export interface ExperienceItem {
   period: string;
   role: string;
   company: string;
-  location: string;
-  description: string;
+  type: string;
+  summary: string;
+  highlights: string[];
   stack: string[];
+  projectSlug?: string;
 }
 
 export interface Social {
   label: string;
   href: string;
   handle: string;
-}
-
-export interface TechGroup {
-  category: string;
-  description: string;
-  items: TechStack[];
 }

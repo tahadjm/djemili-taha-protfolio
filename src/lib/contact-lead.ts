@@ -86,8 +86,9 @@ export const submitContactLead = createServerFn({ method: "POST" })
     });
 
     if (!response.ok) {
-      const errorBody = await response.text();
-      throw new Error(`Failed to send message (${response.status}): ${errorBody}`);
+      // Keep provider details in the server log; the browser only gets a general message.
+      console.error("Resend rejected a lead", response.status, await response.text());
+      throw new Error("Message could not be sent.");
     }
 
     const payload = (await response.json()) as { id?: string; error?: { message?: string } };

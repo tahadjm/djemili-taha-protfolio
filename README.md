@@ -1,41 +1,36 @@
-# Welcome to your Lovable project
+# Taha Djemili, portfolio
 
-This project was built with [Lovable](https://lovable.dev).
+Personal site built with TanStack Start, React, TypeScript, Tailwind CSS, Motion and Lenis.
 
-## Build with Lovable
-
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Develop
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev
+bun run typecheck && bun run lint
+bun run build
 ```
 
-## Environment variables
+## Where things live
 
-To enable contact lead delivery with Resend, add these to your `.env`:
+- `src/data/`: projects, experience, skills and contact links. Edit these to change content.
+- `src/lib/site.ts`: the public address. Canonical links, the sitemap and robots.txt all use it.
+- `src/lib/seo.ts`: page metadata and structured data.
+- `public/images/portrait-cutout*.webp`: the hero portrait (transparent background, 640, 1000 and 1423px wide).
+- `public/images/<project>/`: project artwork, 1600x1100, each with an 800px copy ending in `-800.webp`.
+- `public/resume.pdf`: the CV behind every "Download CV" link.
+
+`bun run build` regenerates `sitemap.xml` and `robots.txt`.
+
+## Contact form
+
+Messages are sent with Resend. Set these on the server:
 
 ```sh
 RESEND_API_KEY=your_resend_api_key
-# Optional (default: djemili.contact@gmail.com)
+# Optional
 RESEND_TO_EMAIL=your_inbox@example.com
-# Optional (default: Portfolio Lead <onboarding@resend.dev>)
 RESEND_FROM_EMAIL=Portfolio Lead <onboarding@resend.dev>
 ```
 
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+This project is connected to [Lovable](https://lovable.dev): pushes to the connected branch sync there.

@@ -1,21 +1,21 @@
 import type { ReactNode } from "react";
-import { Navbar } from "./navbar";
 import { Footer } from "./footer";
+import { Header } from "./header";
 
-export function SiteLayout({ children }: { children: ReactNode }) {
+export function SiteLayout({ children, footer }: { children: ReactNode; footer?: ReactNode }) {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <>
       <a
         href="#main-content"
-        className="sr-only fixed left-5 top-5 z-[100] rounded-lg bg-highlight px-5 py-3 font-semibold text-highlight-foreground focus:not-sr-only"
+        className="sr-only z-[95] rounded-full bg-ink px-6 py-3 text-paper focus:not-sr-only focus:fixed focus:left-5 focus:top-5"
       >
         Skip to content
       </a>
-      <Navbar />
-      <main id="main-content" tabIndex={-1}>
+      <Header />
+      <main id="main-content" tabIndex={-1} className="relative bg-paper outline-none">
         {children}
       </main>
-      <Footer />
-    </div>
+      {footer ?? <Footer />}
+    </>
   );
 }

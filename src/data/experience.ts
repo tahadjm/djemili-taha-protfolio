@@ -2,48 +2,85 @@ import type { ExperienceItem } from "@/types";
 
 export const experience: ExperienceItem[] = [
   {
-    period: "Feb 2026 — Now",
-    role: "Full-Stack Software Engineer",
+    period: "Feb 2026 to now",
+    role: "Full-stack software engineer",
     company: "Rihla",
-    location: "Remote",
-    description:
-      "Building a booking and operations platform for Umrah and tourism agencies with multi-org, role-based workflows for agents, managers, and admins.",
+    type: "Remote",
+    summary:
+      "I help build RihlaPro, the platform Omra and travel agencies use to run bookings and daily operations.",
+    highlights: [
+      "Build multi-organization, role-based workflows for bookings, payments, refunds, customer records and documents.",
+      "Tighten validation and business logic around payments and refunds, where a mistake costs an agency real money.",
+      "Work on Arabic, French and English interfaces, secure file handling, PDF generation, tests and production performance.",
+    ],
     stack: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle ORM", "Better Auth"],
+    projectSlug: "rihla-pro",
   },
   {
-    period: "Jul 2026 — Now",
-    role: "Full-Stack Software Engineer",
+    period: "Jun 2026 to Sep 2026",
+    role: "Full-stack software engineer",
     company: "RepasGo",
-    location: "Remote",
-    description:
-      "Building a food promotion and restaurant management platform — NestJS APIs, React Native customer and restaurant apps, and admin dashboards.",
-    stack: ["NestJS", "Drizzle ORM", "PostgreSQL", "React Native", "Expo", "Docker"],
+    type: "Remote",
+    summary:
+      "I worked across an anti-waste food service: two mobile apps, the admin interface and the API behind them.",
+    highlights: [
+      "Built the customer and restaurant apps in React Native and Expo, plus administration interfaces in React.",
+      "Developed NestJS and PostgreSQL APIs for menus, promotions, orders, loyalty rewards, wallets and commissions.",
+      "Supported releases and infrastructure: Docker, Nginx, PM2, SSL, database migrations and push notifications.",
+    ],
+    stack: ["React Native", "Expo", "NestJS", "PostgreSQL", "Drizzle ORM", "Docker"],
+    projectSlug: "repasgo",
   },
   {
-    period: "Feb 2026 — Jul 2026",
-    role: "Full-Stack Software Engineer (Freelance)",
-    company: "Cap Compare",
-    location: "Remote",
-    description:
-      "Built an automobile insurance comparison platform across web, mobile, admin, and backend — quotations, pricing rules, providers, and secure documents.",
-    stack: ["NestJS", "Prisma", "PostgreSQL", "Next.js", "React Native"],
+    period: "Feb 2026 to Jul 2026",
+    role: "Full-stack software engineer",
+    company: "Cap Go Compare",
+    type: "Freelance, remote",
+    summary:
+      "I built the web and mobile journeys that let drivers in Algeria compare insurance offers, and the services that price them.",
+    highlights: [
+      "Built insurance quotation journeys for web and mobile with Next.js, React Native and TypeScript.",
+      "Developed NestJS and Prisma services for pricing, quotations, providers, applications and document uploads.",
+      "Improved pricing validation, back-office workflows, automated tests and Linux deployments.",
+    ],
+    stack: ["Next.js", "React Native", "NestJS", "Prisma", "PostgreSQL"],
+    projectSlug: "cap-compare",
   },
   {
-    period: "Dec 2025 — Apr 2026",
-    role: "Full-Stack Software Engineer",
+    period: "Dec 2025 to Apr 2026",
+    role: "Full-stack software engineer",
     company: "Welcoss",
-    location: "Remote",
-    description:
-      "Fleet management platform on Next.js, tRPC, Prisma, and PostgreSQL — reusable components and typed full-stack workflows for vehicles, users, and forms.",
-    stack: ["Next.js", "tRPC", "Prisma", "TypeScript", "PostgreSQL"],
+    type: "Remote",
+    summary: "I contributed to a fleet management platform with a fully typed stack.",
+    highlights: [
+      "Built reusable components and workflows for vehicles, users, forms and operational records.",
+      "Contributed to database design, API validation and debugging across tRPC and Prisma.",
+    ],
+    stack: ["Next.js", "tRPC", "Prisma", "PostgreSQL"],
+    projectSlug: "welcoss",
   },
   {
-    period: "Aug 2025 — Jan 2026",
-    role: "Frontend / Mobile / Web Engineer",
+    period: "Aug 2025 to Jan 2026",
+    role: "Frontend software engineer",
     company: "Gentina",
-    location: "Remote",
-    description:
-      "Built merchant web and cross-platform mobile experiences — orders, catalogs, promotions, wallets — on a reusable design system integrated with Django REST APIs.",
-    stack: ["Next.js", "React", "React Native", "Expo", "TypeScript"],
+    type: "Remote",
+    summary: "I built the dashboards merchants use to run their shops.",
+    highlights: [
+      "Developed merchant dashboards for catalogs, orders, promotions, wallets and shop administration.",
+      "Integrated Django REST APIs and improved filters, multilingual content, data loading and error handling.",
+    ],
+    stack: ["Next.js", "React", "TypeScript", "Django REST"],
+  },
+  {
+    period: "Sep 2025 to Nov 2025",
+    role: "Web and mobile software engineer",
+    company: "Createk Solution",
+    type: "Remote",
+    summary: "I shipped mobile features and improved customer-facing websites.",
+    highlights: [
+      "Built React Native and Expo features with authentication and API integrations, and prepared builds with EAS.",
+      "Improved responsiveness, performance, technical SEO and stability on customer-facing web interfaces.",
+    ],
+    stack: ["React Native", "Expo", "TypeScript"],
   },
 ];

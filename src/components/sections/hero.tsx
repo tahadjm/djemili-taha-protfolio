@@ -1,78 +1,76 @@
-import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { MaxWidthWrapper } from "@/components/shared/max-width-wrapper";
-import { AvatarImage } from "@/components/shared/avatar-image";
-import { Reveal } from "@/components/shared/motion-primitives";
+import { ArrowDownRight } from "lucide-react";
+import { motion, useScroll, useTransform } from "motion/react";
+import { useRef } from "react";
+import { NameMarquee } from "@/components/motion/name-marquee";
+import { useMotionOk } from "@/hooks/use-motion-ok";
+
+function Globe() {
+  return (
+    <svg
+      viewBox="0 0 32 32"
+      className="spin-slow size-7"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.3"
+      aria-hidden="true"
+    >
+      <circle cx="16" cy="16" r="13" />
+      <ellipse cx="16" cy="16" rx="5.5" ry="13" />
+      <path d="M3 16h26M5.2 9h21.6M5.2 23h21.6" />
+    </svg>
+  );
+}
 
 export function Hero() {
+  const ref = useRef<HTMLElement>(null);
+  const motionOk = useMotionOk();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const drift = useTransform(scrollYProgress, [0, 1], ["0%", motionOk ? "22%" : "0%"]);
+
   return (
-    <section id="top" className="relative overflow-hidden border-b border-border bg-background">
-      <MaxWidthWrapper className="pb-12 pt-32 sm:pb-16 sm:pt-40 lg:pt-44">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-20">
-          <div>
-            <Reveal>
-              <p className="eyebrow flex items-center gap-3">
-                <span className="h-2 w-2 rounded-full bg-highlight" />
-                Available for remote projects
-              </p>
-              <p className="mt-8 text-base font-medium text-foreground">
-                Taha Djemili · Software Engineer
-              </p>
-            </Reveal>
-            <Reveal delay={0.07}>
-              <h1 className="page-title mt-5">
-                Thoughtful code.
-                <br />
-                <span className="text-highlight">Useful products.</span>
-              </h1>
-            </Reveal>
-            <Reveal delay={0.14}>
-              <p className="mt-7 max-w-lg text-base leading-8 text-muted-foreground sm:text-lg">
-                I build web apps, mobile experiences, and the systems behind them. From your first
-                idea to a product people can rely on.
-              </p>
-              <div className="mt-9 flex flex-wrap gap-3">
-                <a href="#work" className="button-primary">
-                  Explore my work <ArrowUpRight size={17} />
-                </a>
-                <a href="/resume.pdf" className="button-secondary">
-                  View résumé <ArrowDown size={16} />
-                </a>
-              </div>
-            </Reveal>
-          </div>
-          <Reveal delay={0.18} className="mx-auto w-full max-w-sm lg:justify-self-end">
-            <div className="relative">
-              <AvatarImage
-                src="/images/profile.webp"
-                alt="Taha Djemili holding his BITHACK award"
-                size="hero"
-                shape="rounded"
-                frame="plain"
-                animated={false}
-                loading="eager"
-                fetchPriority="high"
-                wrapperClassName="!w-full aspect-[4/4.5]"
-                imageClassName="object-[50%_center] saturate-[0.75]"
-              />
-              <div className="absolute -bottom-5 left-5 right-5 rounded-xl border border-border bg-card px-5 py-4 shadow-lg">
-                <p className="eyebrow">A little recognition</p>
-                <p className="mt-2 text-sm font-medium text-foreground">
-                  BITHACK 2026 <span className="text-highlight">· 3rd place</span>
-                </p>
-              </div>
-            </div>
-          </Reveal>
+    <section
+      ref={ref}
+      className="relative h-svh min-h-[600px] overflow-hidden bg-marigold text-ink"
+    >
+      <motion.div style={{ y: drift }} className="hero-rise absolute inset-0">
+        <div className="absolute inset-x-0 top-[25%] text-[clamp(7rem,17.5vw,20rem)] leading-none tracking-[-0.055em] sm:top-[42%]">
+          <NameMarquee text="Taha Djemili —" />
         </div>
-        <div className="mt-16 flex flex-wrap items-center justify-between gap-5 border-t border-border pt-6 text-sm text-muted-foreground lg:mt-24">
-          <span>Based in Annaba, Algeria · Working worldwide</span>
-          <a
-            href="#work"
-            className="inline-flex min-h-11 items-center gap-3 transition-colors hover:text-highlight"
-          >
-            Selected work below <ArrowDown size={16} />
-          </a>
-        </div>
-      </MaxWidthWrapper>
+        <img
+          src="/images/portrait-cutout.webp"
+          srcSet="/images/portrait-cutout-640.webp 640w, /images/portrait-cutout-1000.webp 1000w, /images/portrait-cutout.webp 1423w"
+          sizes="(min-width: 640px) 96vh, 135vw"
+          alt="Taha Djemili smiling, holding his BITHACK 2026 certificate and trophy"
+          width={1423}
+          height={1290}
+          fetchPriority="high"
+          className="absolute -bottom-px left-1/2 h-auto w-[135vw] max-w-none -translate-x-1/2 sm:h-[86%] sm:w-auto"
+        />
+      </motion.div>
+
+      <p className="absolute left-0 top-[27%] hidden items-center gap-6 rounded-r-full bg-ink py-3 pl-10 pr-3 text-base leading-tight text-paper lg:flex">
+        <span>
+          Based in
+          <br />
+          Annaba, Algeria
+        </span>
+        <span className="grid size-14 place-items-center rounded-full bg-marigold text-ink">
+          <Globe />
+        </span>
+      </p>
+
+      <h1 className="absolute left-5 top-24 text-[1.65rem] leading-[1.2] tracking-[-0.02em] sm:left-auto sm:right-10 sm:top-[22%] sm:text-[clamp(1.4rem,2.3vw,2.2rem)] lg:right-[6%]">
+        <ArrowDownRight
+          className="mb-8 hidden sm:block"
+          strokeWidth={1.3}
+          size={34}
+          aria-hidden="true"
+        />
+        <span className="sr-only">Taha Djemili, </span>
+        Full-stack
+        <br />
+        &amp; mobile engineer
+      </h1>
     </section>
   );
 }

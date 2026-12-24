@@ -32,8 +32,3 @@ export const techStackMeta: Record<TechStack, TechMeta> = {
   [TechStack.BetterAuth]: { label: "Better Auth" },
   [TechStack.DjangoREST]: { label: "Django REST", icon: "django" },
 };
-
-export function getTechIconUrl(tech: TechStack, color: string) {
-  const icon = techStackMeta[tech].icon;
-  return icon ? `https://cdn.simpleicons.org/${icon}/${color}` : undefined;
-}

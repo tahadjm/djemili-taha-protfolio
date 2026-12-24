@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "@fontsource-variable/host-grotesk/wght.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -49,46 +50,49 @@
   --color-brand-foreground: var(--brand-foreground);
   --color-ink: var(--ink);
   --color-paper: var(--paper);
+  --color-marigold: var(--marigold);
   --color-highlight: var(--highlight);
   --color-highlight-foreground: var(--highlight-foreground);
-  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Host Grotesk Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Host Grotesk Variable", "Helvetica Neue", Arial, sans-serif;
   --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 :root {
-  color-scheme: dark;
-  --radius: 1rem;
-  --background: #141615;
-  --foreground: #f5f3eb;
-  --card: #1c1f1d;
-  --card-foreground: #f5f3eb;
-  --popover: #232723;
-  --popover-foreground: #f5f3eb;
-  --primary: #e8d98b;
-  --primary-foreground: #191c17;
-  --secondary: #252a26;
-  --secondary-foreground: #f5f3eb;
-  --muted: #252a26;
-  --muted-foreground: #b5bcb3;
-  --accent: #30362e;
-  --accent-foreground: #f5f3eb;
-  --destructive: #ffb4ab;
-  --destructive-foreground: #30100d;
-  --border: #3c443d;
-  --input: #7b877a;
-  --ring: #e8d98b;
-  --brand: #e8d98b;
-  --brand-foreground: #191c17;
-  --ink: #141615;
-  --paper: #f5f3eb;
-  --highlight: #e8d98b;
-  --highlight-foreground: #191c17;
-  --chart-1: #e8d98b;
-  --chart-2: #a9c6b3;
-  --chart-3: #b1bddd;
-  --chart-4: #d5b0a4;
-  --chart-5: #bfb1d0;
+  color-scheme: light;
+  --marigold: #f6b31b;
+  --ink: #17181a;
+  --paper: #f3f2ee;
+  --radius: 0.75rem;
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: #ffffff;
+  --card-foreground: var(--ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: #e7e5de;
+  --secondary-foreground: var(--ink);
+  --muted: #e7e5de;
+  --muted-foreground: #65645e;
+  --accent: #e7e5de;
+  --accent-foreground: var(--ink);
+  --destructive: #b3261e;
+  --destructive-foreground: #ffffff;
+  --border: #d4d2c9;
+  --input: #85837b;
+  --ring: var(--ink);
+  --brand: var(--marigold);
+  --brand-foreground: var(--ink);
+  --highlight: var(--marigold);
+  --highlight-foreground: var(--ink);
+  --chart-1: #f6b31b;
+  --chart-2: #1f6b4c;
+  --chart-3: #6f7fa8;
+  --chart-4: #c4472c;
+  --chart-5: #6fb3c4;
   --sidebar: var(--card);
   --sidebar-foreground: var(--foreground);
   --sidebar-primary: var(--primary);
@@ -99,146 +103,232 @@
   --sidebar-ring: var(--ring);
 }
 
+/* Dark sections reuse the same tokens. */
+.on-ink {
+  --background: var(--ink);
+  --foreground: var(--paper);
+  --muted-foreground: #a9a79f;
+  --border: #3b3c3f;
+  --input: #7b7b7d;
+  --ring: var(--marigold);
+  --destructive: #ffb4a8;
+  background: var(--ink);
+  color: var(--paper);
+}
+
 @layer base {
-  html {
-    scroll-behavior: smooth;
-    overscroll-behavior-y: none;
-    background: var(--background);
-  }
-
   * {
-    border-color: var(--color-border);
+    border-color: var(--border);
   }
-
+  html {
+    background: var(--ink);
+  }
   body {
-    overscroll-behavior-y: none;
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    background: var(--paper);
+    color: var(--ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
+    overflow-x: clip;
   }
-
-  h1,
-  h2,
-  h3,
-  h4,
-  .font-display {
-    font-family: var(--font-display);
-    font-weight: 600;
-    letter-spacing: -0.045em;
-  }
-
   ::selection {
-    background: var(--highlight);
+    background: var(--marigold);
     color: var(--ink);
   }
-}
-
-section[id] {
-  scroll-margin-top: 6.5rem;
-}
-
-@utility grid-bg {
-  background-image:
-    linear-gradient(to right, oklch(1 0 0 / 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, oklch(1 0 0 / 0.06) 1px, transparent 1px);
-  background-size: 80px 80px;
-}
-
-@utility grid-bg-dark {
-  background-image:
-    linear-gradient(to right, oklch(0 0 0 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, oklch(0 0 0 / 0.05) 1px, transparent 1px);
-  background-size: 80px 80px;
-}
-
-@utility noise {
-  position: relative;
-}
-@utility noise-overlay {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.5 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/></svg>");
-  mix-blend-mode: overlay;
-}
-
-@theme inline {
-  --animate-spotlight: spotlight 2s ease 0.45s 1 forwards;
-}
-
-@keyframes spotlight {
-  0% {
-    opacity: 0;
-    transform: translate(-72%, -62%) scale(0.5);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translate(-50%, -40%) scale(1);
-  }
-}
-
-@layer components {
-  .page-intro {
-    @apply relative overflow-hidden border-b border-border pb-14 pt-32 sm:pb-20 sm:pt-40;
-  }
-  .page-title {
-    @apply font-display text-[clamp(2.75rem,6.5vw,6rem)] leading-[1.08] tracking-[-0.055em] text-foreground;
-    overflow-wrap: anywhere;
-  }
-  .section-title {
-    @apply font-display text-[clamp(2rem,4vw,3.5rem)] leading-[1.15] tracking-[-0.045em] text-foreground;
-  }
-  .eyebrow {
-    @apply text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground;
-  }
-  .section-space {
-    @apply py-16 sm:py-24;
-  }
-  .surface-card {
-    @apply rounded-2xl border border-border bg-card;
-  }
-  .button-primary {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-highlight px-6 py-3 text-sm font-semibold text-highlight-foreground transition-colors hover:bg-paper;
-  }
-  .button-secondary {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-input bg-transparent px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-secondary;
-  }
-}
-
-@layer base {
   :focus-visible {
     outline: 2px solid var(--ring);
-    outline-offset: 5px;
-  }
-  main {
-    min-width: 0;
-  }
-  button,
-  a,
-  input,
-  textarea,
-  select {
-    -webkit-tap-highlight-color: transparent;
+    outline-offset: 4px;
   }
   button:not(:disabled),
-  select {
+  select,
+  summary {
     cursor: pointer;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
   p {
     text-wrap: pretty;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-10 lg:px-20;
   }
+  .title-xl {
+    @apply text-[clamp(2.75rem,7.6vw,7.25rem)] font-normal leading-[1.02] tracking-[-0.045em];
+  }
+  .title-lg {
+    @apply text-[clamp(2rem,4.4vw,4rem)] font-normal leading-[1.08] tracking-[-0.035em];
+  }
+  .title-md {
+    @apply text-[clamp(1.5rem,2.4vw,2.25rem)] font-normal leading-[1.2] tracking-[-0.025em];
+  }
+  .lead {
+    @apply text-lg leading-relaxed text-muted-foreground;
+  }
+  .section {
+    @apply py-24 sm:py-32 lg:py-40;
+  }
+  .label {
+    @apply text-sm text-muted-foreground;
+  }
+  /* Text link with a line that draws in from the left. */
+  .link {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    padding-block: 0.2em;
+    transition: background-size 0.45s var(--ease-premium);
+  }
+  .link:hover,
+  .link:focus-visible,
+  .link[aria-current="page"] {
+    background-size: 100% 1px;
+  }
+}
+
+/* Fill that rises through round buttons and pills on hover. */
+.fill {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: color 0.35s var(--ease-premium);
+}
+.fill::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -25%;
+  top: 0;
+  width: 150%;
+  height: 200%;
+  border-radius: 50%;
+  background: var(--fill, var(--ink));
+  transform: translateY(80%);
+  transition: transform 0.6s var(--ease-premium);
+}
+@media (hover: hover) {
+  .fill:hover {
+    color: var(--fill-text, var(--paper));
+  }
+  .fill:hover::before {
+    transform: translateY(-22%);
+  }
+}
+.fill:focus-visible {
+  color: var(--fill-text, var(--paper));
+}
+.fill:focus-visible::before {
+  transform: translateY(-22%);
+}
+
+/* First visit greeting. Pure CSS, so it always lifts even if JavaScript is slow. */
+.intro {
+  display: none;
+}
+.play-intro .intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--paper);
+  animation: lift 0.8s 1.25s var(--ease-curtain) forwards;
+}
+.intro span {
+  grid-area: 1 / 1;
+  opacity: 0;
+  font-size: clamp(2rem, 4.5vw, 3.75rem);
+  animation: greet 0.4s calc(var(--i) * 0.4s) forwards;
+}
+.intro span:last-child {
+  animation-name: greet-last;
+}
+@keyframes greet {
+  0%,
+  99% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes greet-last {
+  0%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes lift {
+  to {
+    transform: translateY(-105%);
+    visibility: hidden;
+  }
+}
+.play-intro .hero-rise {
+  animation: rise 1.1s 1.35s var(--ease-premium) backwards;
+}
+@keyframes rise {
+  from {
+    transform: translateY(18vh);
+  }
+}
+
+/* Expandable experience rows (native details element). */
+details.job {
+  interpolate-size: allow-keywords;
+}
+details.job::details-content {
+  height: 0;
+  overflow: clip;
+  transition:
+    height 0.5s var(--ease-premium),
+    content-visibility 0.5s allow-discrete;
+}
+details.job[open]::details-content {
+  height: auto;
+}
+details.job summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Side menu (native dialog, so focus and Escape work by default). */
+.menu {
+  transform: translateX(105%);
+  transition:
+    transform 0.65s var(--ease-curtain),
+    overlay 0.65s allow-discrete,
+    display 0.65s allow-discrete;
+}
+.menu[open] {
+  transform: none;
+}
+@starting-style {
+  .menu[open] {
+    transform: translateX(105%);
+  }
+}
+.menu::backdrop {
+  background: rgb(23 24 26 / 0.45);
+}
+
+.spin-slow {
+  animation: spin 14s linear infinite;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
 }

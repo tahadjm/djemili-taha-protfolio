@@ -1,10 +1,14 @@
 import type { Social } from "@/types";
 
+export const email = "djemili.contact@gmail.com";
+export const phone = { label: "+213 673 30 31 40", href: "tel:+213673303140" };
+export const resumeUrl = "/resume.pdf";
+
 export const socials: Social[] = [
   { label: "GitHub", href: "https://github.com/tahadjm", handle: "@tahadjm" },
-  { label: "Email", href: "mailto:djemili.contact@gmail.com", handle: "djemili.contact@gmail.com" },
-  { label: "Phone", href: "tel:+213673303140", handle: "+213 673 30 31 40" },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/taha-djemili-595540308",
+    handle: "Taha Djemili",
+  },
 ];
-
-export const location = "Annaba, Algeria — Working Remotely";
-export const resumeUrl = "/resume.pdf";

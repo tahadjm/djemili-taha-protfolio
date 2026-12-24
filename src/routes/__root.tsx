@@ -1,38 +1,38 @@
+import hostGrotesk from "@fontsource-variable/host-grotesk/files/host-grotesk-latin-wght-normal.woff2?url";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { Analytics } from "@vercel/analytics/react";
 import {
+  HeadContent,
   Outlet,
-  Link,
+  Scripts,
   createRootRouteWithContext,
   useRouter,
-  HeadContent,
-  Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { Analytics } from "@vercel/analytics/react";
 import { MotionConfig } from "motion/react";
+import { useEffect, type CSSProperties, type ReactNode } from "react";
 import { SiteLayout } from "@/components/layout/site-layout";
-
-import { SEO_CONFIG } from "../lib/seo";
-import appCss from "../styles.css?url";
+import { PageMotion } from "@/components/motion/page-motion";
+import { PillLink } from "@/components/shared/round-link";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { NAME } from "../lib/seo";
+import appCss from "../styles.css?url";
+
+/** Runs before first paint: greet once per visit, on the homepage only. */
+const introScript = `try{if(location.pathname==="/"&&!sessionStorage.greeted&&matchMedia("(prefers-reduced-motion: no-preference)").matches){sessionStorage.greeted="1";document.documentElement.classList.add("play-intro")}}catch(e){}`;
 
 function NotFoundComponent() {
   return (
     <SiteLayout>
-      <section className="page-intro flex min-h-[70svh] items-center justify-center px-5 text-center">
-        <div className="max-w-lg">
-          <h1 className="page-title text-highlight">404</h1>
-          <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-          <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-            The page you're looking for doesn't exist or has been moved.
-          </p>
-          <div className="mt-6">
-            <Link to="/" className="button-primary">
-              Go home
-            </Link>
-          </div>
+      <div className="wrap flex min-h-[80svh] flex-col justify-center pb-20 pt-40">
+        <title>Page not found | Taha Djemili</title>
+        <meta name="robots" content="noindex" />
+        <h1 className="title-xl">This page doesn’t exist</h1>
+        <p className="lead mt-6">It may have moved. The projects are a good place to look.</p>
+        <div className="mt-10 flex flex-wrap gap-3">
+          <PillLink to="/work">See my work</PillLink>
+          <PillLink to="/">Go home</PillLink>
         </div>
-      </section>
+      </div>
     </SiteLayout>
   );
 }
@@ -46,28 +46,23 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 
   return (
     <SiteLayout>
-      <section className="page-intro flex min-h-[70svh] items-center justify-center px-5 text-center">
-        <div className="max-w-lg">
-          <h1 className="section-title">This page didn't load</h1>
-          <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-            Something went wrong on our end. You can try refreshing or head back home.
-          </p>
-          <div className="mt-6 flex flex-wrap justify-center gap-2">
-            <button
-              onClick={() => {
-                router.invalidate();
-                reset();
-              }}
-              className="button-primary"
-            >
-              Try again
-            </button>
-            <a href="/" className="button-secondary">
-              Go home
-            </a>
-          </div>
+      <div className="wrap flex min-h-[80svh] flex-col justify-center pb-20 pt-40">
+        <h1 className="title-xl">This page didn’t load</h1>
+        <p className="lead mt-6">Try again, or go back to the homepage.</p>
+        <div className="mt-10 flex flex-wrap gap-3">
+          <button
+            type="button"
+            onClick={() => {
+              router.invalidate();
+              reset();
+            }}
+            className="fill min-h-14 rounded-full border border-input px-7"
+          >
+            Try again
+          </button>
+          <PillLink to="/">Go home</PillLink>
         </div>
-      </section>
+      </div>
     </SiteLayout>
   );
 }
@@ -77,24 +72,22 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "author", content: SEO_CONFIG.author },
-      { name: "theme-color", content: "#141615" },
-      { property: "og:type", content: "website" },
-      { property: "og:image", content: "/images/profile.webp" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { name: "author", content: NAME },
+      { name: "theme-color", content: "#f6b31b" },
     ],
     links: [
       {
-        rel: "stylesheet",
-        href: appCss,
+        rel: "preload",
+        href: hostGrotesk,
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap",
-      },
+      { rel: "stylesheet", href: appCss },
+      { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
+      { rel: "icon", href: "/icon-192.png", type: "image/png", sizes: "192x192" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+      { rel: "manifest", href: "/site.webmanifest" },
     ],
   }),
   shellComponent: RootShell,
@@ -105,11 +98,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    // The greeting script adds a class before React starts.
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
       </head>
       <body>
+        <div className="intro" aria-hidden="true">
+          {["Hello", "Bonjour", "مرحبا"].map((word, index) => (
+            <span key={word} style={{ "--i": index } as CSSProperties}>
+              {word}
+            </span>
+          ))}
+        </div>
         <MotionConfig reducedMotion="user">{children}</MotionConfig>
         <Analytics />
         <Scripts />
@@ -123,8 +125,10 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <PageMotion>
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <Outlet />
+      </PageMotion>
     </QueryClientProvider>
   );
 }
