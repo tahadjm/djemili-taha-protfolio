@@ -58,6 +58,12 @@ export const projects: Project[] = [
         alt: "RihlaPro modules, including passport scanning, vouchers and analytics",
       },
     ],
+    page: { src: "/images/rihla-pro/page.webp", width: 1600, height: 4222 },
+    phones: [
+      { src: "/images/rihla-pro/phone-1.webp", alt: "RihlaPro homepage on a phone" },
+      { src: "/images/rihla-pro/phone-2.webp", alt: "RihlaPro modules on a phone" },
+      { src: "/images/rihla-pro/phone-3.webp", alt: "RihlaPro homepage in Arabic on a phone" },
+    ],
     links: [{ label: "Visit RihlaPro", href: "https://www.rihlapro.com/en" }],
   },
   {
@@ -113,6 +119,12 @@ export const projects: Project[] = [
         alt: "Contact form on the Cap Go Compare website",
       },
     ],
+    page: { src: "/images/cap-compare/page.webp", width: 1600, height: 4222 },
+    phones: [
+      { src: "/images/cap-compare/phone-1.webp", alt: "Cap Go Compare homepage on a phone" },
+      { src: "/images/cap-compare/phone-2.webp", alt: "The comparison steps on a phone" },
+      { src: "/images/cap-compare/phone-3.webp", alt: "The contact form on a phone" },
+    ],
     links: [{ label: "Visit Cap Go Compare", href: "https://capgocompare.com" }],
   },
   {
@@ -159,10 +171,22 @@ export const projects: Project[] = [
         src: "/images/repasgo/cover.webp",
         alt: "Three RepasGo app screens: nearby map, offer details and confirmed reservation",
       },
-      { src: "/images/repasgo/website.webp", alt: "RepasGo website homepage" },
+      {
+        src: "/images/repasgo/website.webp",
+        alt: "RepasGo website section showing example meal packs and prices",
+      },
       {
         src: "/images/repasgo/partners.webp",
         alt: "RepasGo website page for restaurants and food shops",
+      },
+    ],
+    page: { src: "/images/repasgo/page.webp", width: 1600, height: 4222 },
+    phones: [
+      { src: "/images/repasgo/phone-1.webp", alt: "RepasGo app: map of nearby restaurants" },
+      { src: "/images/repasgo/phone-2.webp", alt: "RepasGo app: details of an offer" },
+      {
+        src: "/images/repasgo/phone-3.webp",
+        alt: "RepasGo app: confirmed reservation with its pickup code",
       },
     ],
     links: [
@@ -213,6 +237,20 @@ export const projects: Project[] = [
         src: "/images/ubma/cover.webp",
         alt: "UBMA CEIL homepage with language courses and enrolment",
       },
+      {
+        src: "/images/ubma/steps.webp",
+        alt: "The four steps to a certificate on UBMA CEIL: choose, enrol, follow and certify",
+      },
+      {
+        src: "/images/ubma/certificate.webp",
+        alt: "UBMA CEIL section about verifiable certificates, with a sample certificate",
+      },
+    ],
+    page: { src: "/images/ubma/page.webp", width: 1600, height: 3334 },
+    phones: [
+      { src: "/images/ubma/phone-1.webp", alt: "UBMA CEIL homepage on a phone" },
+      { src: "/images/ubma/phone-2.webp", alt: "The four steps to a certificate on a phone" },
+      { src: "/images/ubma/phone-3.webp", alt: "Verifiable certificates on a phone" },
     ],
     links: [],
   },
@@ -243,7 +281,23 @@ export const projects: Project[] = [
         body: "All text lives in translation files, so the company can change wording or add a language without touching the layout.",
       },
     ],
-    images: [{ src: "/images/ecotil/cover.webp", alt: "Ecotil website homepage" }],
+    images: [
+      { src: "/images/ecotil/cover.webp", alt: "Ecotil website homepage" },
+      {
+        src: "/images/ecotil/expertise.webp",
+        alt: "Ecotil section explaining the partnership between Indonesia and Algeria",
+      },
+      {
+        src: "/images/ecotil/method.webp",
+        alt: "Ecotil section listing the steps from first discussion to production",
+      },
+    ],
+    page: { src: "/images/ecotil/page.webp", width: 1600, height: 4222 },
+    phones: [
+      { src: "/images/ecotil/phone-1.webp", alt: "Ecotil homepage on a phone" },
+      { src: "/images/ecotil/phone-2.webp", alt: "Ecotil expertise section on a phone" },
+      { src: "/images/ecotil/phone-3.webp", alt: "Ecotil vision section on a phone" },
+    ],
     links: [],
   },
   {

@@ -49,6 +49,9 @@ export interface Project {
   contributions: string[];
   engineering: { title: string; body: string }[];
   images: [ProjectImage, ...ProjectImage[]];
+  /** Full-page desktop capture that scrolls inside the laptop, with an "-800.webp" copy. */
+  page?: { src: string; width: number; height: number };
+  phones?: ProjectImage[];
   links: { label: string; href: string }[];
 }
 

@@ -4,11 +4,14 @@ Personal site built with TanStack Start, React, TypeScript, Tailwind CSS, Motion
 
 ## Develop
 
+Use pnpm to install or add packages. Mixing in `bun add` breaks the dev server. Bun is still needed
+to run the build script.
+
 ```sh
-bun install
-bun run dev
-bun run typecheck && bun run lint
-bun run build
+pnpm install
+pnpm dev
+pnpm typecheck && pnpm lint
+pnpm build
 ```
 
 ## Where things live
@@ -18,9 +21,10 @@ bun run build
 - `src/lib/seo.ts`: page metadata and structured data.
 - `public/images/portrait-cutout*.webp`: the hero portrait (transparent background, 640, 1000 and 1423px wide).
 - `public/images/<project>/`: project artwork, 1600x1100, each with an 800px copy ending in `-800.webp`.
+- `page.webp` and `phone-*.webp` in the same folders: screens shown inside the laptop and phones.
 - `public/resume.pdf`: the CV behind every "Download CV" link.
 
-`bun run build` regenerates `sitemap.xml` and `robots.txt`.
+`pnpm build` regenerates `sitemap.xml` and `robots.txt`.
 
 ## Contact form
 

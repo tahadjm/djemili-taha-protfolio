@@ -1,10 +1,12 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/layout/site-layout";
 import { Reveal } from "@/components/motion/reveal";
-import { PillLink, RoundLink } from "@/components/shared/round-link";
+import { LaptopShowcase, PhoneShowcase } from "@/components/sections/case-study-media";
+import { PillLink } from "@/components/shared/round-link";
 import { getNextProject, getProject } from "@/data/projects";
 import { techStackMeta } from "@/data/tech-meta";
 import { breadcrumbs, pageHead, projectSchema } from "@/lib/seo";
+import { cn } from "@/lib/utils";
 import type { Project } from "@/types";
 import { ProjectImage } from "@/components/shared/project-image";
 
@@ -42,8 +44,8 @@ export const Route = createFileRoute("/projects/$slug")({
 
 function CaseStudy() {
   const { project, next } = Route.useLoaderData();
-  const [cover, ...screens] = project.images;
-  const [mainLink, ...otherLinks] = project.links;
+  const screens = project.images.slice(1);
+  const [, ...otherLinks] = project.links;
   const facts = [
     ["Role", project.role],
     ["Context", project.context],
@@ -67,36 +69,18 @@ function CaseStudy() {
           </dl>
         </header>
 
-        <div className="wrap relative mt-12 sm:mt-24">
-          {mainLink ? (
-            <div className="absolute right-[10%] top-0 z-10 -translate-y-1/2 max-sm:hidden">
-              <RoundLink to={mainLink.href}>{mainLink.label}</RoundLink>
-            </div>
-          ) : null}
-          <ProjectImage
-            sizes="(min-width: 1440px) 1280px, 92vw"
-            src={cover.src}
-            alt={cover.alt}
-            loading="eager"
-            fetchPriority="high"
-            style={{ background: project.color }}
-            className="aspect-[16/11] w-full object-cover"
-          />
-          {project.links.length ? (
-            <div className="mt-6 flex flex-wrap gap-3">
-              {mainLink ? (
-                <PillLink to={mainLink.href} className="sm:hidden">
-                  {mainLink.label}
-                </PillLink>
-              ) : null}
-              {otherLinks.map((link) => (
-                <PillLink key={link.href} to={link.href}>
-                  {link.label}
-                </PillLink>
-              ))}
-            </div>
-          ) : null}
+        <div className="mt-12 sm:mt-20">
+          <LaptopShowcase project={project} />
         </div>
+        {project.links.length ? (
+          <div className={cn("wrap mt-6 flex flex-wrap gap-3", !otherLinks.length && "lg:hidden")}>
+            {project.links.map((link, index) => (
+              <PillLink key={link.href} to={link.href} className={index ? undefined : "lg:hidden"}>
+                {link.label}
+              </PillLink>
+            ))}
+          </div>
+        ) : null}
 
         <div className="wrap section grid gap-14 lg:grid-cols-2 lg:gap-20">
           {[
@@ -122,6 +106,12 @@ function CaseStudy() {
                 />
               </Reveal>
             ))}
+          </div>
+        ) : null}
+
+        {project.phones ? (
+          <div className="mt-24 sm:mt-32">
+            <PhoneShowcase project={project} />
           </div>
         ) : null}
 

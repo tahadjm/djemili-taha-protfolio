@@ -59,6 +59,9 @@ export function WorkList({ projects }: { projects: Project[] }) {
               <h3 className="title-lg transition-transform duration-500 ease-premium lg:text-[clamp(2.75rem,5vw,5rem)] lg:group-hover:-translate-x-3">
                 {project.title}
               </h3>
+              <p className="mt-3 text-base leading-relaxed lg:hidden xl:ml-auto xl:block xl:w-72 xl:shrink-0">
+                {project.description}
+              </p>
               <p className="mt-3 text-base text-muted-foreground transition-transform duration-500 ease-premium lg:mt-0 lg:w-64 lg:shrink-0 lg:group-hover:translate-x-3 lg:group-hover:text-ink">
                 {project.category}
                 <span className="block">{project.year}</span>
@@ -73,7 +76,7 @@ export function WorkList({ projects }: { projects: Project[] }) {
           <div key="preview" aria-hidden="true" className="hidden lg:contents">
             <motion.div
               style={{ x, y, translateX: "-50%", translateY: "-50%" }}
-              className="pointer-events-none fixed left-0 top-0 z-30 h-[286px] w-[416px] overflow-hidden"
+              className="pointer-events-none fixed left-0 top-0 z-30 h-[358px] w-[520px] overflow-hidden"
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               exit={{ scale: 0 }}
@@ -88,7 +91,7 @@ export function WorkList({ projects }: { projects: Project[] }) {
                 {projects.map((project) => (
                   <ProjectImage
                     key={project.slug}
-                    sizes="416px"
+                    sizes="520px"
                     src={project.images[0].src}
                     alt=""
                     style={{ background: project.color }}
