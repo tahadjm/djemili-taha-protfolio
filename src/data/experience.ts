@@ -7,13 +7,22 @@ export const experience: ExperienceItem[] = [
     company: "Rihla",
     type: "Remote",
     summary:
-      "I help build RihlaPro, the platform Omra and travel agencies use to run bookings and daily operations.",
+      "I build RihlaPro, the platform Omra and Hajj agencies use to run a season, from the first booking to the flight home.",
     highlights: [
-      "Build multi-organization, role-based workflows for bookings, payments, refunds, customer records and documents.",
-      "Tighten validation and business logic around payments and refunds, where a mistake costs an agency real money.",
-      "Work on Arabic, French and English interfaces, secure file handling, PDF generation, tests and production performance.",
+      "Build the core of the product: trips, bookings, room assignment, payments, refunds and supplier costs.",
+      "Built email ingestion that reads incoming visa files, matches them to travellers and asks a manager when unsure.",
+      "Developed passport scanning, booking imports, automatic reminders and the expiry of unpaid bookings.",
+      "Deliver Arabic, French and English interfaces and PDFs, backed by unit, database and browser tests.",
     ],
-    stack: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle ORM", "Better Auth"],
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL",
+      "Drizzle ORM",
+      "Better Auth",
+      "Trigger.dev",
+      "Playwright",
+    ],
     projectSlug: "rihla-pro",
   },
   {

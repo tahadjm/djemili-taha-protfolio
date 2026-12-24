@@ -23,6 +23,8 @@ export enum TechStack {
   Docker = "docker",
   GitHubActions = "github-actions",
   BetterAuth = "better-auth",
+  TriggerDev = "trigger-dev",
+  Playwright = "playwright",
   DjangoREST = "django-rest",
 }
 

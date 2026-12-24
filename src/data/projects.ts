@@ -18,6 +18,8 @@ export const projects: Project[] = [
       TechStack.PostgreSQL,
       TechStack.DrizzleORM,
       TechStack.BetterAuth,
+      TechStack.TriggerDev,
+      TechStack.Playwright,
     ],
     color: "#1f6b4c",
     problem:
@@ -25,12 +27,24 @@ export const projects: Project[] = [
     solution:
       "One multi-organization platform covers the season from passport scan to voucher. Capacity is shared between selling agencies, payments and refunds live next to the booking, and every screen works in Arabic, French and English.",
     contributions: [
-      "Role-based workflows for agents, managers, administrators and outside partners",
-      "Booking, payment, refund, customer and document flows with stricter validation",
-      "Multilingual interfaces, including right-to-left Arabic",
-      "Secure file handling, PDF generation, automated tests and performance work",
+      "Trips and bookings: flights, hotels, capacity, holds, approvals and cancellations",
+      "Email ingestion: visa files that arrive by email are read and matched to the right traveller",
+      "Passport scanning with photo cropping, and imports that turn a rooming list into bookings",
+      "Room assignment for Mecca and Medina hotels, including family rooms and guides",
+      "Payments, refunds, cancellation fees, supplier costs and profit per trip",
+      "Background jobs for payment reminders, expiring holds and unpaid bookings",
+      "Vouchers, invoices and airline manifests as PDFs, including right-to-left Arabic",
+      "Unit, database and browser tests with Vitest and Playwright",
     ],
     engineering: [
+      {
+        title: "Software suggests, people decide",
+        body: "Ingestion reads each visa file, spots duplicates and looks for the matching passenger. When the match isn't certain, it waits for a manager instead of guessing.",
+      },
+      {
+        title: "A held seat has a deadline",
+        body: "A hold takes a seat from everyone else, so it expires. The job checks the booking again under a lock before releasing it, so a payment made at the last second still counts.",
+      },
       {
         title: "Many agencies, one system",
         body: "Each organization has its own workspace and roles, while partner agencies can sell from the same trip and see the same status.",
@@ -191,7 +205,14 @@ export const projects: Project[] = [
     ],
     links: [
       { label: "Visit RepasGo", href: "https://repasgo.com" },
-      { label: "App Store", href: "https://apps.apple.com/dz/app/repasgo/id6792565662" },
+      {
+        label: "Customer app on the App Store",
+        href: "https://apps.apple.com/dz/app/repasgo/id6792565662",
+      },
+      {
+        label: "Restaurant app on the App Store",
+        href: "https://apps.apple.com/dz/app/repasgo-vendor/id6792729194",
+      },
     ],
   },
   {

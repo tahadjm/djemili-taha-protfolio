@@ -29,6 +29,8 @@ export const techStackMeta: Record<TechStack, TechMeta> = {
   [TechStack.Expo]: { label: "Expo", icon: "expo" },
   [TechStack.Docker]: { label: "Docker", icon: "docker" },
   [TechStack.GitHubActions]: { label: "GitHub Actions", icon: "githubactions" },
+  [TechStack.TriggerDev]: { label: "Trigger.dev" },
+  [TechStack.Playwright]: { label: "Playwright" },
   [TechStack.BetterAuth]: { label: "Better Auth" },
   [TechStack.DjangoREST]: { label: "Django REST", icon: "django" },
 };
