@@ -2,6 +2,7 @@ import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/layout/site-layout";
 import { Reveal } from "@/components/motion/reveal";
 import { LaptopShowcase, PhoneShowcase } from "@/components/sections/case-study-media";
+import { AppStores } from "@/components/shared/app-stores";
 import { PillLink } from "@/components/shared/round-link";
 import { getNextProject, getProject } from "@/data/projects";
 import { techStackMeta } from "@/data/tech-meta";
@@ -64,6 +65,11 @@ function CaseStudy() {
                   {link.label}
                 </PillLink>
               ))}
+            </div>
+          ) : null}
+          {project.apps ? (
+            <div className="mt-14 max-w-4xl">
+              <AppStores apps={project.apps} />
             </div>
           ) : null}
           <dl className="mt-16 grid gap-x-8 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-4">

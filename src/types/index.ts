@@ -33,6 +33,15 @@ export interface ProjectImage {
   alt: string;
 }
 
+export interface ProjectApp {
+  name: string;
+  audience: string;
+  icon: string;
+  appStore: string;
+  /** Leave out until the app is published. The page then shows "Coming soon". */
+  googlePlay?: string;
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -54,6 +63,7 @@ export interface Project {
   /** Full-page desktop capture that scrolls inside the laptop, with an "-800.webp" copy. */
   page?: { src: string; width: number; height: number };
   phones?: ProjectImage[];
+  apps?: ProjectApp[];
   links: { label: string; href: string }[];
 }
 

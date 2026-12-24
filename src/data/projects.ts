@@ -203,15 +203,19 @@ export const projects: Project[] = [
         alt: "RepasGo app: confirmed reservation with its pickup code",
       },
     ],
-    links: [
-      { label: "Visit RepasGo", href: "https://repasgo.com" },
+    links: [{ label: "Visit RepasGo", href: "https://repasgo.com" }],
+    apps: [
       {
-        label: "Customer app on the App Store",
-        href: "https://apps.apple.com/dz/app/repasgo/id6792565662",
+        name: "RepasGo",
+        audience: "For customers",
+        icon: "/images/repasgo/app-customer.webp",
+        appStore: "https://apps.apple.com/dz/app/repasgo/id6792565662",
       },
       {
-        label: "Restaurant app on the App Store",
-        href: "https://apps.apple.com/dz/app/repasgo-vendor/id6792729194",
+        name: "RepasGo Vendor",
+        audience: "For restaurants and food shops",
+        icon: "/images/repasgo/app-restaurant.webp",
+        appStore: "https://apps.apple.com/dz/app/repasgo-vendor/id6792729194",
       },
     ],
   },
