@@ -220,6 +220,67 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "cosmo-beauty",
+    title: "Cosmo Beauty Premium",
+    category: "Beauty store, e-commerce",
+    description:
+      "An online beauty store for Algeria: makeup, skincare and perfume, delivered by wilaya and paid in cash on delivery.",
+    role: "Full-stack developer",
+    context: "Client project, team of two",
+    period: "Dec 2026",
+    year: "2026",
+    tech: [
+      TechStack.NextJS,
+      TechStack.React,
+      TechStack.PostgreSQL,
+      TechStack.TailwindCSS,
+      TechStack.Docker,
+    ],
+    color: "#6e0f2c",
+    problem:
+      "Selling beauty products across Algeria means a delivery fee for every wilaya, payment at the door, and stock that has to stay right when two people want the last item.",
+    solution:
+      "Customers browse by category or brand, order without an account and pay when the parcel arrives. The shop runs its catalogue, stock, orders and delivery rates from its own admin area.",
+    contributions: [
+      "Storefront with brand pages, filters, favourites, a persistent cart and search that forgives typos",
+      "Checkout for Algerian mobile numbers, with home or pickup-point delivery",
+      "Delivery rates per wilaya that the shop edits itself",
+      "Admin area for products, photos, shades, brands, orders and customers",
+      "Move from SQLite to PostgreSQL",
+    ],
+    engineering: [
+      {
+        title: "The last item sells once",
+        body: "Each order locks its products while stock is checked and reserved. Two orders placed at the same moment wait their turn, and a repeated request returns the first order instead of creating another.",
+      },
+      {
+        title: "Fewer fake orders",
+        body: "Cash on delivery makes false orders cheap to place. Limits per phone number and per address keep them down without asking customers to sign up.",
+      },
+    ],
+    images: [
+      {
+        src: "/images/cosmo-beauty/cover.webp",
+        alt: "Cosmo Beauty Premium homepage with the headline Révélez votre éclat",
+      },
+      {
+        src: "/images/cosmo-beauty/product.webp",
+        alt: "Cosmo Beauty Premium product page with price, stock and add to cart button",
+      },
+      {
+        src: "/images/cosmo-beauty/brands.webp",
+        alt: "Cosmo Beauty Premium brand directory with logos and an A to Z index",
+      },
+    ],
+    page: { src: "/images/cosmo-beauty/page.webp", width: 1600, height: 3857 },
+    phones: [
+      { src: "/images/cosmo-beauty/phone-1.webp", alt: "Cosmo Beauty Premium homepage on a phone" },
+      { src: "/images/cosmo-beauty/phone-2.webp", alt: "A brand page on a phone" },
+      { src: "/images/cosmo-beauty/phone-3.webp", alt: "A product page on a phone" },
+    ],
+    links: [{ label: "Visit Cosmo Beauty", href: "https://cosmo-premium-beauty.com" }],
+  },
+  {
     slug: "ubma-ceil",
     title: "UBMA CEIL",
     category: "Education platform",
