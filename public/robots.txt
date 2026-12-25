@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://djemili-taha-protfolio.vercel.app/sitemap.xml
+Sitemap: https://djemili-taha-abdelwadoud.me/sitemap.xml
